@@ -69,6 +69,18 @@
   .poll-buttons button { font: inherit; font-weight: 600; color: #A55540; background: #FFFFFF; border: 2px solid #C86B52; border-radius: 999px; padding: 0.5rem 1.2rem; cursor: pointer; }
   .poll-buttons button:hover { background: #C86B52; color: #FFFFFF; }
   .poll-result { margin-top: 0.9rem; font-weight: 600; color: #2C332A; margin-bottom: 0; min-height: 1.4em; }
+  .poll-sub { font-size: 0.95rem; margin-bottom: 1rem; }
+  .poll-options { display: flex; flex-direction: column; gap: 8px; }
+  .poll-options button { font: inherit; font-weight: 600; color: #A55540; background: #FFFFFF; border: 2px solid #C86B52; border-radius: 12px; padding: 0.6rem 1rem; cursor: pointer; text-align: left; }
+  .poll-options button:hover { background: #C86B52; color: #FFFFFF; }
+  .poll-report { margin-top: 1rem; text-align: left; }
+  .pr-row { margin-bottom: 0.7rem; }
+  .pr-top { display: flex; justify-content: space-between; gap: 12px; font-size: 0.92rem; color: #2C332A; margin-bottom: 0.3rem; }
+  .pr-top span:first-child { text-align: left; }
+  .pr-n { font-weight: 700; color: #A55540; white-space: nowrap; }
+  .pr-bar { background: #E8E3DA; border-radius: 999px; height: 10px; overflow: hidden; }
+  .pr-fill { background: #C86B52; height: 100%; border-radius: 999px; transition: width .5s ease; }
+  .poll-total { margin-top: 0.4rem; font-size: 0.9rem; font-weight: 600; margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -108,13 +120,19 @@
   <hr class="divider">
 
   <div class="poll">
-    <h3>What should Sage cook tonight?</h3>
-    <div class="poll-buttons">
-      <button type="button" onclick="vote('Tacos')">Tacos</button>
-      <button type="button" onclick="vote('Pasta')">Pasta</button>
-      <button type="button" onclick="vote('Soup')">Soup</button>
+    <h3>What should we work on next?</h3>
+    <p class="poll-sub">Real votes, counted live. Pick one &mdash; the results land in our inbox and go straight on the list.</p>
+    <div class="poll-options">
+      <button type="button" onclick="castVote('web', this)">WhiskWhere in your web browser</button>
+      <button type="button" onclick="castVote('jokes', this)">Joke Out Loud &mdash; Sage says the jokes out loud</button>
+      <button type="button" onclick="castVote('fact', this)">A kitchen fact of the day</button>
+      <button type="button" onclick="castVote('backup', this)">A monthly email backup of your kitchen</button>
+      <button type="button" onclick="castVote('rfid', this)">Plates &amp; cups that check themselves in</button>
+      <button type="button" onclick="castVote('whisk', this)">The Whisk &mdash; a real test kitchen in Plattsburgh</button>
     </div>
     <p class="poll-result" id="poll-result"></p>
+    <div class="poll-report" id="poll-report"></div>
+    <p class="poll-total" id="poll-total"></p>
   </div>
 </div>
 
@@ -124,9 +142,55 @@
     var days = Math.max(0, Math.ceil((target - Date.now()) / 86400000));
     document.getElementById('cd-days').textContent = days;
   })();
-  function vote(choice) {
-    document.getElementById('poll-result').textContent = 'Good call \u2014 ' + choice.toLowerCase() + ' it is. Sage will plan around what you already have.';
+  var POLL_API = 'https://abacus.jasoncameron.dev';
+  var POLL_NS = 'whiskwhere-sandbox';
+  var POLL_OPTIONS = [
+    { key: 'web', label: 'WhiskWhere in your web browser' },
+    { key: 'jokes', label: 'Joke Out Loud \u2014 Sage says the jokes out loud' },
+    { key: 'fact', label: 'A kitchen fact of the day' },
+    { key: 'backup', label: 'A monthly email backup of your kitchen' },
+    { key: 'rfid', label: 'Plates & cups that check themselves in' },
+    { key: 'whisk', label: 'The Whisk \u2014 a real test kitchen in Plattsburgh' }
+  ];
+  var pollCounts = {};
+  function pollFetch(key) {
+    return fetch(POLL_API + '/get/' + POLL_NS + '/' + key)
+      .then(function (r) { return r.json(); })
+      .then(function (d) { pollCounts[key] = d.value || 0; })
+      .catch(function () { if (pollCounts[key] == null) pollCounts[key] = 0; });
   }
+  function renderPoll() {
+    var total = 0;
+    POLL_OPTIONS.forEach(function (o) { total += pollCounts[o.key] || 0; });
+    var sorted = POLL_OPTIONS.slice().sort(function (a, b) { return (pollCounts[b.key] || 0) - (pollCounts[a.key] || 0); });
+    var html = '';
+    sorted.forEach(function (o) {
+      var n = pollCounts[o.key] || 0;
+      var pct = total ? Math.round(n / total * 100) : 0;
+      html += '<div class="pr-row"><div class="pr-top"><span>' + o.label + '</span><span class="pr-n">' + n + ' &middot; ' + pct + '%</span></div><div class="pr-bar"><div class="pr-fill" style="width:' + pct + '%"></div></div></div>';
+    });
+    document.getElementById('poll-report').innerHTML = html;
+    document.getElementById('poll-total').textContent = total ? (total + (total === 1 ? ' vote' : ' votes') + ' so far') : 'No votes yet \u2014 be the first.';
+  }
+  function loadPoll() {
+    Promise.all(POLL_OPTIONS.map(function (o) { return pollFetch(o.key); })).then(renderPoll);
+  }
+  function castVote(key, btn) {
+    var label = btn.textContent;
+    var result = document.getElementById('poll-result');
+    result.textContent = 'Counting your vote\u2026';
+    fetch(POLL_API + '/hit/' + POLL_NS + '/' + key)
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        pollCounts[key] = d.value;
+        result.textContent = 'Counted \u2014 you picked \u201C' + label + '.\u201D Here is where it stands:';
+        renderPoll();
+      })
+      .catch(function () {
+        result.textContent = 'That vote did not go through \u2014 try again.';
+      });
+  }
+  loadPoll();
 </script>
 
 <footer>
