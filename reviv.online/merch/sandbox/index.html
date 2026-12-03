@@ -8,8 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root{
-    --bg:#F9F6F0; --surface:#FFFFFF; --ink:#2C332A; --muted:#7A7F78;
-    --accent:#C86B52; --accent-dark:#A55540; --sage:#8BA888; --border:#E8E3DA;
+    --bg:#17152B; --surface:#221F3D; --ink:#F2F1FA; --muted:#A7A3C4;
+    --accent:#46B7D1; --accent-dark:#35A0BC; --pop:#6C68AF; --border:#38335C;
   }
   *{box-sizing:border-box;}
   body{
@@ -31,8 +31,8 @@
   .shirt .sub{color:var(--muted); font-size:14px; margin:0 0 12px;}
   .row{display:flex; flex-wrap:wrap; gap:14px; align-items:center;}
   .made{display:inline-flex; align-items:center; gap:8px; font-weight:650; cursor:pointer; font-size:15.5px;}
-  .made input{width:21px; height:21px; accent-color:var(--sage); cursor:pointer;}
-  .shirt.done{border-color:var(--sage); box-shadow:inset 0 0 0 1px var(--sage);}
+  .made input{width:21px; height:21px; accent-color:var(--pop); cursor:pointer;}
+  .shirt.done{border-color:var(--pop); box-shadow:inset 0 0 0 1px var(--pop);}
   label.num{font-size:14px; color:var(--muted); display:inline-flex; align-items:center; gap:7px;}
   label.num input{
     width:78px; padding:7px 9px; font-size:16px; font-family:inherit; color:var(--ink);
@@ -46,11 +46,11 @@
   .bill .grand{font-size:21px; font-weight:700; margin:0 0 6px;}
   .bill p{margin:0 0 12px; font-size:15px; color:var(--ink);}
   button.copy{
-    background:var(--accent); color:#fff; border:none; border-radius:999px;
+    background:var(--accent); color:#17152B; border:none; border-radius:999px;
     padding:11px 20px; font-size:16px; font-weight:650; cursor:pointer; font-family:inherit;
   }
   button.copy:hover{background:var(--accent-dark);}
-  .copied{color:var(--sage); font-weight:650; font-size:14.5px; margin-left:10px;}
+  .copied{color:var(--accent); font-weight:650; font-size:14.5px; margin-left:10px;}
   footer{margin-top:36px; color:var(--muted); font-size:14px;}
 </style>
 </head>
@@ -58,8 +58,8 @@
 <div class="wrap">
   <img class="logo" src="/images/reviv-logo.png" alt="reviv">
   <h1>The t-shirt board</h1>
-  <p class="lede">Hey Eric — these are the shirt lines. When you've made one, check it off and put how many you made and your price per shirt. The bill builds itself at the bottom — copy it and send it to Dan.</p>
-  <p class="note">Your entries save on this device as you go. Shirts sell at the event, and every dollar of shirt sales goes back to E&amp;E Creations.</p>
+  <p class="lede">Hey Eric — here's some ideas that I've got. None of these are written in stone. Please feel free to provide your input. These are just ideas that I've got, and gives you an idea of where things could go.</p>
+  <p class="note">When you've made one, check it off and put how many you made and your price per shirt — the bill builds itself at the bottom, copy it and send it to Dan. Your entries save on this device as you go. Shirts sell at the event, and every dollar of shirt sales goes back to E&amp;E Creations.</p>
 
   <div id="board"></div>
 
@@ -75,9 +75,8 @@
 <script>
   var DESIGNS = [
     { group: "The two new ones", line: "Build a good product and you never have to be the one grabbing for attention.", sub: "The heart of it." },
-    { group: "The two new ones", line: "A world where you don't have to know how to code to do things the right way.", sub: "This one points at February." },
+    { group: "The two new ones", line: "Building a world where you don't have to know how to code to do things the right way.", sub: "This one points at February." },
     { group: "WhiskWhere shirts", line: "Cook more, waste less, organize everything... Finally a kitchen that remembers.", sub: "The WhiskWhere tagline — small logo with it." },
-    { group: "WhiskWhere shirts", line: "Making tech human again.", sub: "" },
     { group: "WhiskWhere shirts", line: "No microwaves in the future. Just time to do things the right way.", sub: "" },
     { group: "reviv shirts", line: "Not bad for a Tuesday.", sub: "An inside line with a real story behind it. This one matters to us." },
     { group: "reviv shirts", line: "From Plattsburgh with Love", sub: "Plattsburgh, New York — always written out." },
