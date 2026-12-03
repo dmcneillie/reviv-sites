@@ -1,37 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>WhiskWhere</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-    <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
-    </style>
-  <link rel="icon" href="/sandbox/favicon.ico" /></head>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhiskWhere — Sandbox</title>
+<meta name="description" content="The WhiskWhere sandbox: the real app, signed in to our test kitchen. Tap around.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root{
+    --bg:#F9F6F0; --surface:#FFFFFF; --ink:#2C332A; --muted:#7A7F78;
+    --accent:#C86B52; --accent-dark:#A55540; --border:#E8E3DA;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65; font-size:17px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:48px 24px 64px; text-align:center;}
+  .logo{height:54px; width:auto; display:block; margin:0 auto;}
+  h1{font-size:30px; line-height:1.2; margin:28px 0 6px; letter-spacing:-0.01em;}
+  p{margin:0 0 14px;}
+  .demo-frame{display:block; margin:18px auto 6px; width:372px; max-width:94vw; height:636px; border:0; background:transparent;}
+  footer{border-top:1px solid var(--border); margin-top:48px; padding-top:20px; color:var(--muted); font-size:13px; text-align:center;}
+  a{color:var(--accent-dark);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="/"><img class="logo" src="/images/logo-full.svg" alt="WhiskWhere"></a>
 
-  <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript>
-      You need to enable JavaScript to run this app.
-    </noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="/sandbox/_expo/static/js/web/entry-2580d278c71d0c1570de7b42d4695564.js" defer></script>
+  <h1>The test kitchen</h1>
+  <p>Here&rsquo;s the phone — come on in and tap around. This is the real WhiskWhere, already signed in to our test kitchen: add something, check things off, say hello to your kitchen assistant. It&rsquo;s a shared kitchen, so what you add stays for the next cook — we tidy up as we go.</p>
+
+  <iframe class="demo-frame" src="/sandbox/demo/" title="WhiskWhere — the test kitchen" loading="lazy"></iframe>
+
+  <footer>Sandbox — we&rsquo;re just goofing around in here. <a href="https://whiskwhere.com">whiskwhere.com</a></footer>
+</div>
 </body>
 </html>
