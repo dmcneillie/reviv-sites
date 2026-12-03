@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T-shirts — E&amp;E Creations board</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  :root{
+    --bg:#F9F6F0; --surface:#FFFFFF; --ink:#2C332A; --muted:#7A7F78;
+    --accent:#C86B52; --accent-dark:#A55540; --sage:#8BA888; --border:#E8E3DA;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; font-size:17px;
+  }
+  .wrap{max-width:680px; margin:0 auto; padding:40px 22px 64px;}
+  .logo{height:46px; width:auto; display:block;}
+  h1{font-size:29px; line-height:1.25; margin:22px 0 8px;}
+  .lede{font-size:17.5px; margin:0 0 6px;}
+  .note{color:var(--muted); font-size:14.5px; margin:0 0 10px;}
+  h2{font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-dark); margin:30px 0 10px;}
+  .shirt{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:16px 18px; margin-bottom:12px;
+  }
+  .shirt .line{font-size:18.5px; font-weight:650; line-height:1.4; margin:0 0 4px;}
+  .shirt .sub{color:var(--muted); font-size:14px; margin:0 0 12px;}
+  .row{display:flex; flex-wrap:wrap; gap:14px; align-items:center;}
+  .made{display:inline-flex; align-items:center; gap:8px; font-weight:650; cursor:pointer; font-size:15.5px;}
+  .made input{width:21px; height:21px; accent-color:var(--sage); cursor:pointer;}
+  .shirt.done{border-color:var(--sage); box-shadow:inset 0 0 0 1px var(--sage);}
+  label.num{font-size:14px; color:var(--muted); display:inline-flex; align-items:center; gap:7px;}
+  label.num input{
+    width:78px; padding:7px 9px; font-size:16px; font-family:inherit; color:var(--ink);
+    border:1px solid var(--border); border-radius:9px; background:var(--bg);
+  }
+  .linetotal{margin-left:auto; font-weight:650; font-size:16px;}
+  .bill{
+    background:var(--surface); border:2px solid var(--accent); border-radius:14px;
+    padding:18px; margin-top:28px;
+  }
+  .bill .grand{font-size:21px; font-weight:700; margin:0 0 6px;}
+  .bill p{margin:0 0 12px; font-size:15px; color:var(--ink);}
+  button.copy{
+    background:var(--accent); color:#fff; border:none; border-radius:999px;
+    padding:11px 20px; font-size:16px; font-weight:650; cursor:pointer; font-family:inherit;
+  }
+  button.copy:hover{background:var(--accent-dark);}
+  .copied{color:var(--sage); font-weight:650; font-size:14.5px; margin-left:10px;}
+  footer{margin-top:36px; color:var(--muted); font-size:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="/images/reviv-logo.png" alt="reviv">
+  <h1>The t-shirt board</h1>
+  <p class="lede">Hey Eric — these are the shirt lines. When you've made one, check it off and put how many you made and your price per shirt. The bill builds itself at the bottom — copy it and send it to Dan.</p>
+  <p class="note">Your entries save on this device as you go. Shirts sell at the event, and every dollar of shirt sales goes back to E&amp;E Creations.</p>
+
+  <div id="board"></div>
+
+  <div class="bill">
+    <p class="grand">Bill so far: <span id="grand">$0.00</span></p>
+    <p id="billSummary">Nothing checked off yet.</p>
+    <button class="copy" id="copyBtn">Copy the bill</button><span class="copied" id="copied"></span>
+  </div>
+
+  <footer>Questions? hello@whiskwhere.com — a person answers.</footer>
+</div>
+
+<script>
+  var DESIGNS = [
+    { group: "The two new ones", line: "Build a good product and you never have to be the one grabbing for attention.", sub: "The heart of it." },
+    { group: "The two new ones", line: "A world where you don't have to know how to code to do things the right way.", sub: "This one points at February." },
+    { group: "WhiskWhere shirts", line: "Cook more, waste less, organize everything... Finally a kitchen that remembers.", sub: "The WhiskWhere tagline — small logo with it." },
+    { group: "WhiskWhere shirts", line: "Making tech human again.", sub: "" },
+    { group: "WhiskWhere shirts", line: "No microwaves in the future. Just time to do things the right way.", sub: "" },
+    { group: "reviv shirts", line: "Not bad for a Tuesday.", sub: "An inside line with a real story behind it. This one matters to us." },
+    { group: "reviv shirts", line: "From Plattsburgh with Love", sub: "Plattsburgh, New York — always written out." },
+    { group: "reviv shirts", line: "Money shouldn't own you. A job shouldn't own you. People shouldn't own people.", sub: "" }
+  ];
+  var KEY = 'ee-tshirt-board-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+
+  var board = document.getElementById('board');
+  var lastGroup = null;
+  DESIGNS.forEach(function(d, i){
+    if (d.group !== lastGroup) {
+      var h = document.createElement('h2'); h.textContent = d.group; board.appendChild(h);
+      lastGroup = d.group;
+    }
+    var s = state[i] || { made:false, qty:'', price:'' };
+    var card = document.createElement('div');
+    card.className = 'shirt' + (s.made ? ' done' : '');
+    card.innerHTML =
+      '<p class="line"></p>' +
+      (d.sub ? '<p class="sub"></p>' : '') +
+      '<div class="row">' +
+        '<label class="made"><input type="checkbox" data-f="made"> I made this one</label>' +
+        '<label class="num">How many <input type="number" min="0" step="1" data-f="qty" inputmode="numeric"></label>' +
+        '<label class="num">Price each $ <input type="number" min="0" step="0.01" data-f="price" inputmode="decimal"></label>' +
+        '<span class="linetotal"></span>' +
+      '</div>';
+    card.querySelector('.line').textContent = d.line;
+    if (d.sub) card.querySelector('.sub').textContent = d.sub;
+    var made = card.querySelector('[data-f="made"]');
+    var qty = card.querySelector('[data-f="qty"]');
+    var price = card.querySelector('[data-f="price"]');
+    made.checked = !!s.made; qty.value = s.qty; price.value = s.price;
+    card._refs = { made: made, qty: qty, price: price, total: card.querySelector('.linetotal'), idx: i };
+    [made, qty, price].forEach(function(el){
+      el.addEventListener('input', function(){ save(card); render(); });
+      el.addEventListener('change', function(){ save(card); render(); });
+    });
+    board.appendChild(card);
+  });
+
+  function save(card){
+    var r = card._refs;
+    state[r.idx] = { made: r.made.checked, qty: r.qty.value, price: r.price.value };
+    card.classList.toggle('done', r.made.checked);
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function money(n){ return '$' + n.toFixed(2); }
+  function render(){
+    var grand = 0, lines = [];
+    document.querySelectorAll('.shirt').forEach(function(card){
+      var r = card._refs;
+      var q = parseFloat(r.qty.value) || 0;
+      var p = parseFloat(r.price.value) || 0;
+      var t = (r.made.checked && q > 0) ? q * p : 0;
+      r.total.textContent = t > 0 ? money(t) : '';
+      if (r.made.checked && q > 0) {
+        grand += t;
+        lines.push(q + ' × "' + DESIGNS[r.idx].line + '" @ ' + money(p) + ' = ' + money(t));
+      }
+    });
+    document.getElementById('grand').textContent = money(grand);
+    document.getElementById('billSummary').textContent =
+      lines.length ? lines.length + (lines.length === 1 ? ' design' : ' designs') + ' made and counted.' : 'Nothing checked off yet.';
+    return { grand: grand, lines: lines };
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var b = render();
+    var text = 'T-shirt bill — E&E Creations\n' +
+      (b.lines.length ? b.lines.join('\n') : 'Nothing made yet.') +
+      '\nTotal: ' + money(b.grand);
+    function done(){
+      var c = document.getElementById('copied');
+      c.textContent = 'Copied — send it to Dan.';
+      setTimeout(function(){ c.textContent = ''; }, 3000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ window.prompt('Copy the bill:', text); });
+    } else { window.prompt('Copy the bill:', text); }
+  });
+  render();
+</script>
+</body>
+</html>
