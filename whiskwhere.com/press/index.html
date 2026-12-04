@@ -34,7 +34,7 @@
   strong{font-weight:650;}
   a{color:var(--accent-dark);}
   .card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin:24px 0;}
-  footer{border-top:1px solid var(--border); margin-top:48px; padding-top:20px; color:var(--muted); font-size:14px;}
+  footer{border-top:1px solid var(--border); margin-top:48px; padding-top:20px; color:var(--muted); font-size:14px; clear:both;}
   footer{text-align:center; line-height:1.9; font-size:13px;}
   .social{margin:18px 0 12px; display:flex; gap:24px; justify-content:center;}
   .social a{display:inline-flex; padding:6px; opacity:.85;}
@@ -47,6 +47,16 @@
   blockquote{margin:24px 0; padding:4px 0 4px 20px; border-left:3px solid var(--accent); font-size:18px; line-height:1.6;}
   .facts p{margin:0 0 8px;}
   .facts p:last-child{margin-bottom:0;}
+  .demo-col{float:right; width:372px; max-width:94vw; margin:10px 0 18px 26px;}
+  .welcome-sign{margin:2px 0 10px; font-size:21px;}
+  .welcome-card{position:relative; z-index:1; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:50px 37px 30px; margin:-36px 8px 0; box-shadow:0 12px 26px rgba(44,51,42,.09);}
+  .welcome-card p{font-style:italic; font-size:14px;}
+  .welcome-card h2{margin:0 0 6px; font-size:21px;}
+  .welcome-card p{margin:0;}
+  .phone{position:relative; z-index:2; background:#17181A; border-radius:46px; padding:11px; box-shadow:0 22px 44px rgba(44,51,42,.22), inset 0 0 0 2px #2E2F33;}
+  .phone iframe{display:block; width:100%; height:624px; border:0; border-radius:35px; background:var(--bg);}
+  @media (max-width:760px){ .demo-col{float:none; margin:16px auto 8px;} }
+  @media (min-width:1200px){ .wrap{max-width:1120px;} }
 </style>
 </head>
 <body>
@@ -54,6 +64,13 @@
   <a href="/"><img class="logo" src="/images/logo-full.svg" alt="WhiskWhere"></a>
 
   <h1>Press</h1>
+  <div class="demo-col">
+    <h2 class="welcome-sign">Welcome to our kitchen,</h2>
+    <div class="phone"><iframe src="/sandbox/demo/" title="WhiskWhere — the test kitchen" loading="lazy"></iframe></div>
+    <div class="welcome-card">
+      <p>Here&rsquo;s the app as a widget &mdash; come on in and tap around. This is the&nbsp;real&nbsp;WhiskWhere,<br>already signed in to our test kitchen: add something, check things off, say hello to our kitchen assistant. It&rsquo;s a shared kitchen, so what you add stays for the next cook &mdash; we tidy up as we go. In the phone apps you can hold and talk; here on the page, you tap and type.</p>
+    </div>
+  </div>
   <p>WhiskWhere is a kitchen organization app built in Plattsburgh, New York. Its promise is simple: <em>Cook more, waste less, organize everything... Finally a kitchen that remembers.</em> Everything a journalist needs is on this page — the launch release, the facts, and the logo. For anything else, a person answers: <a href="mailto:hello@whiskwhere.com">hello@whiskwhere.com</a>.</p>
 
   <div class="card facts">
