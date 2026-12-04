@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>WhiskWhere</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <style id="whiskwhere-scrollbars">
+      /* WhiskWhere web scrollbars: thin terracotta, no arrow buttons.
+         WebKit rules only — the standard scrollbar-width/scrollbar-color
+         properties make Chrome switch rendering paths and keep the arrows. */
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #C86B52; border-radius: 999px; }
+      ::-webkit-scrollbar-button { display: none; width: 0; height: 0; -webkit-appearance: none; background: transparent; }
+      ::-webkit-scrollbar-button:single-button { display: none; width: 0; height: 0; }
+      ::-webkit-scrollbar-button:start:decrement,
+      ::-webkit-scrollbar-button:end:increment { display: none; width: 0; height: 0; }
+      ::-webkit-scrollbar-corner { background: transparent; }
+    </style>
+  <link rel="icon" href="/widget/app/favicon.ico" /></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/widget/app/_expo/static/js/web/entry-a82dad594fc83c9081847ebbb67c05ae.js" defer></script>
+</body>
+</html>
