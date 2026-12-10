@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A simple promise — reviv non-disclosure agreement</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 16px 56px;
+    background: #000;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #fff;
+    font-weight: 300;
+  }
+  .doc { max-width: 700px; margin: 0 auto; padding: 8px 6px 0; }
+  .wing { text-align: center; margin-bottom: 20px; }
+  .wing svg { width: 72px; height: auto; }
+  h1 {
+    text-align: center; font-size: 1.35rem; font-weight: 200;
+    line-height: 1.5; margin: 0 0 4px; letter-spacing: .01em;
+  }
+  h1 .promise { font-weight: 750; font-size: 1.3rem; }
+  .sub { text-align: center; color: #46B7D1; margin: 0 0 8px; font-size: .95rem; font-weight: 400; }
+  .rule { border: none; border-top: 1px solid #46B7D1; margin: 18px auto 26px; width: 64px; }
+  p { line-height: 1.6; font-size: 1rem; font-weight: 300; }
+  strong, b { font-weight: 750; }
+  h2 { font-size: 1rem; font-weight: 750; margin: 26px 0 4px; }
+  h2 + p { margin-top: 0; }
+  ol { line-height: 1.6; padding-left: 22px; }
+  ol li { margin-bottom: 8px; }
+  .sigblock { display: flex; gap: 28px; margin-top: 38px; flex-wrap: wrap; }
+  .sigcol { flex: 1 1 260px; }
+  .sigcol .who { font-weight: 750; margin-bottom: 18px; }
+  .sigline { border-bottom: 1px solid #46B7D1; min-height: 54px; display: flex; align-items: flex-end; }
+  .sigline img { max-height: 52px; max-width: 100%; }
+  .sigline img.dan-sig { filter: invert(1); height: 88px; width: auto; max-width: 260px; max-height: none; }
+  .lab { font-size: .82rem; color: rgba(255,255,255,.55); margin-top: 4px; }
+  .val { min-height: 1.3em; }
+  .nameline, .dateline { border-bottom: 1px solid #46B7D1; padding: 2px 0; min-height: 1.5em; }
+  .stamp { margin-top: 18px; font-size: .82rem; color: rgba(255,255,255,.55); display: none; }
+
+  .register { margin-top: 44px; }
+  .register h2 { text-align: center; margin: 0 0 4px; font-size: 1.15rem; font-weight: 200; }
+  .register .rsub { text-align: center; color: #46B7D1; font-size: .9rem; margin: 0 0 16px; }
+  .register ul { list-style: none; margin: 0; padding: 0; }
+  .register li {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    padding: 10px 2px; border-bottom: 1px solid rgba(70,183,209,.25); font-size: .98rem;
+  }
+  .register .rname { font-weight: 600; display: block; }
+  .register .rstat { color: rgba(255,255,255,.5); font-size: .85rem; display: block; margin-top: 2px; }
+  .register .rstat.signed { color: #46B7D1; font-weight: 600; }
+  .register .rsig { text-align: right; }
+  .register .rsig img { max-height: 46px; max-width: 180px; display: block; }
+
+  .signer {
+    max-width: 700px; margin: 30px auto 0;
+    background: #0d0d0f; border: 1px solid rgba(70,183,209,.35); border-radius: 14px;
+    padding: 22px 20px;
+  }
+  .signer h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 600; }
+  .signer p.hint { margin: 0 0 12px; color: rgba(255,255,255,.65); font-size: .92rem; line-height: 1.5; font-weight: 300; }
+  .signer label { display: block; font-size: .88rem; font-weight: 600; margin: 16px 0 6px; }
+  .signer input[type="text"] {
+    width: 100%; font-size: 1.05rem; padding: 11px 12px;
+    border: 1px solid rgba(70,183,209,.45); border-radius: 9px;
+    background: #000; color: #fff; font-weight: 300;
+  }
+  #pad {
+    width: 100%; height: 180px; display: block;
+    border: 1.5px dashed rgba(70,183,209,.6); border-radius: 9px;
+    background: #000; touch-action: none; cursor: crosshair;
+  }
+  .btnrow { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  button {
+    font-size: 1rem; padding: 11px 18px; border-radius: 9px;
+    border: 1px solid rgba(70,183,209,.5); background: transparent; color: #fff; cursor: pointer;
+    font-weight: 400;
+  }
+  button.primary { background: #46B7D1; color: #04222b; border-color: #46B7D1; font-weight: 700; }
+  button:disabled { opacity: .4; cursor: default; }
+  .done-msg { display: none; margin-top: 14px; color: #46B7D1; font-weight: 600; }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .signer, .wing { display: none; }
+    .sub, .register .rsub { color: #000; }
+    .lab, .stamp, .register .rstat { color: #555; }
+    .register .rstat.signed { color: #000; }
+    .sigline, .nameline, .dateline { border-bottom-color: #000; }
+    .register li { border-bottom-color: #ccc; }
+    .sigline img:not(.dan-sig), .register .rsig img { filter: invert(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc" id="doc">
+  <div class="wing" aria-hidden="true">
+    <svg viewBox="22 40 156 120" xmlns="http://www.w3.org/2000/svg"><path d="M152.11,154.67c-16.09,3.56-48.71-0.99-63.03-6.54c-13.48-5.16-21.13-19.84-22.48-29.18 c-0.21-1.43,1.5-1.14,2.82-0.67c2.71,0.96,26.7,7.77,38.49,5.81c0.5,0.02,0.59-0.71,0.02-0.63c-13.18,0.81-37.55-7.39-41.91-9.25 c-9.61-4.1-17.26-20.16-18.97-29.19c-0.31-1.61,1.56-2,2.99-1.29c2.05,1.01,27.79,12.59,43.06,12.43c1.01,0.11,0.8-0.65,0.29-0.69 c-18.89-1.78-39.17-12.85-45.3-16.31C37.18,73,27.79,58.21,28.14,47.48c0.08-2.31,2.29-3.96,4.39-3.23 c15.8,5.46,79.97,27.75,94.82,35.02c21.24,10.4,41.14,18.53,44.06,31.7C173.56,126.19,168.2,151.11,152.11,154.67z" fill="#46B7D1"/></svg>
+  </div>
+  <h1><span class="promise">a simple promise</span><br>reviv non-disclosure agreement</h1>
+  <p class="sub">Plain English on purpose.</p>
+  <hr class="rule">
+
+  <p>Hi, I'm Dan McNeillie, doing business as reviv. I'm building some things I'm really excited about — a kitchen app called WhiskWhere, and a phone that runs on a unified system called reviv us — along with everything else I'm building around them — and I'd like to show you some of it before it's public.<br>
+  This document is just the two of us agreeing, in plain words, how we'll handle that.</p>
+
+  <h2>What counts as "the stuff"</h2>
+  <p>Anything I show you or tell you about my work at reviv that isn't already public — ideas, designs, screens, plans, names, numbers, and timelines.</p>
+
+  <h2>What you're agreeing to</h2>
+  <ol>
+    <li>Keep it to yourself. Don't share it, post it, or tell anyone else about it until I've made it public myself.</li>
+    <li>Think on it — with me. I'm not showing you this just to keep a secret. I want your brain on it: what else could this do, what problems could it solve? Bring me those ideas, and help me think them through. Just don't take what I show you and build it somewhere else, or hand it to someone else to build.</li>
+    <li>If you're ever not sure whether something is okay to mention to someone else, just ask me first.</li>
+  </ol>
+
+  <h2>What this doesn't cover</h2>
+  <p>Anything that's already public. Anything you already knew before I told you. Anything I announce myself later.</p>
+
+  <h2>How long it lasts</h2>
+  <p>Until I make things public, or two years from the day you sign — whichever comes first.</p>
+
+  <p>That's it. No tricks, and no fine print hiding anywhere. I'm trusting you with something that matters a lot to me, and this document just says that out loud.<br>
+  Thank you for being someone I can trust with it.</p>
+
+  <div class="sigblock">
+    <div class="sigcol">
+      <div class="who">You</div>
+      <div class="lab">Name (printed):</div>
+      <div class="nameline val" id="theirName">&nbsp;</div>
+      <div class="lab" style="margin-top:14px;">Signature:</div>
+      <div class="sigline" id="theirSig"></div>
+      <div class="lab" style="margin-top:14px;">Date:</div>
+      <div class="dateline val" id="theirDate">&nbsp;</div>
+    </div>
+    <div class="sigcol">
+      <div class="who">Me</div>
+      <div class="lab">Name (printed):</div>
+      <div class="nameline">Daniel McNeillie, doing business as reviv</div>
+      <div class="lab" style="margin-top:14px;">Signature:</div>
+      <div class="sigline"><img class="dan-sig" src="data:image/png;base64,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" alt="Signature of Daniel McNeillie"></div>
+      <div class="lab" style="margin-top:14px;">Date:</div>
+      <div class="dateline">&nbsp;</div>
+    </div>
+  </div>
+  <p class="stamp" id="stamp"></p>
+
+  <div class="register">
+    <hr class="rule">
+    <h2>the circle</h2>
+    <p class="rsub">Those who have signed, and are in the know.</p>
+    <ul id="circleList"></ul>
+  </div>
+</div>
+
+<div class="signer" id="signer">
+  <h3>Sign here</h3>
+  <p class="hint">Type your name, then sign with your finger in the box. When you tap <strong>Add my signature</strong>, your name and today's date are added to the document above, right alongside your signature — and your signature joins the circle at the bottom, where they all stay.</p>
+  <label for="nameInput">Your name (printed)</label>
+  <input type="text" id="nameInput" autocomplete="name" placeholder="Your full name">
+  <label>Your signature — draw with your finger</label>
+  <canvas id="pad"></canvas>
+  <div class="btnrow">
+    <button type="button" id="clearBtn">Clear</button>
+    <button type="button" id="signBtn" class="primary">Add my signature</button>
+    <button type="button" id="saveBtn" disabled>Save signed copy</button>
+  </div>
+  <p class="done-msg" id="doneMsg">Signed. Your name, the date, and your signature are on the document — tap “Save signed copy” to keep it.</p>
+</div>
+
+<script>
+(function () {
+  var pad = document.getElementById('pad');
+  var ctx = pad.getContext('2d');
+  var drawing = false, hasInk = false, last = null;
+
+  function fitCanvas() {
+    var r = pad.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    var data = hasInk ? pad.toDataURL() : null;
+    pad.width = Math.round(r.width * dpr);
+    pad.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#ffffff';
+    if (data) { var img = new Image(); img.onload = function(){ ctx.drawImage(img, 0, 0, r.width, r.height); }; img.src = data; }
+  }
+  fitCanvas();
+  window.addEventListener('resize', fitCanvas);
+
+  function pos(e) {
+    var r = pad.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  pad.addEventListener('pointerdown', function (e) {
+    drawing = true; last = pos(e);
+    pad.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  pad.addEventListener('pointermove', function (e) {
+    if (!drawing) return;
+    var p = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p; hasInk = true;
+    e.preventDefault();
+  });
+  function end() { drawing = false; }
+  pad.addEventListener('pointerup', end);
+  pad.addEventListener('pointercancel', end);
+
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    ctx.clearRect(0, 0, pad.width, pad.height);
+    hasInk = false;
+  });
+
+  document.getElementById('signBtn').addEventListener('click', function () {
+    var name = document.getElementById('nameInput').value.trim();
+    if (!name) { alert('Add your printed name first.'); document.getElementById('nameInput').focus(); return; }
+    if (!hasInk) { alert('Sign in the box with your finger first.'); return; }
+    var now = new Date();
+    var dateStr = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    var timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+    document.getElementById('theirName').textContent = name;
+    var img = document.createElement('img');
+    img.src = pad.toDataURL('image/png');
+    img.alt = 'Signature of ' + name;
+    var sigBox = document.getElementById('theirSig');
+    sigBox.innerHTML = ''; sigBox.appendChild(img);
+    document.getElementById('theirDate').textContent = dateStr;
+
+    var stamp = document.getElementById('stamp');
+    stamp.textContent = 'Signed electronically by ' + name + ' on ' + dateStr + ' at ' + timeStr + '.';
+    stamp.style.display = 'block';
+
+    document.getElementById('saveBtn').disabled = false;
+    document.getElementById('doneMsg').style.display = 'block';
+    document.getElementById('doc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('saveBtn').addEventListener('click', function () { window.print(); });
+
+  // The circle — one central record of everyone who has signed.
+  // The server store (sign.php, beside this page) is the source of truth:
+  // the page loads the full list when it opens and re-checks every few
+  // seconds, so a new signature appears for everyone else within one poll.
+  // The signer sees their own signature instantly, before the POST returns.
+  // If the endpoint can't be reached (e.g. this file opened straight off
+  // disk), the page falls back to keeping the list in this browser, as it
+  // did before — it never just breaks.
+  var CIRCLE_KEY = 'revivNdaCircle';
+  var ENDPOINT = 'sign.php';
+  var POLL_MS = 4000;
+  var serverList = null;   // null until the server answers; then an array
+  var pendingLocal = [];   // signed here, not yet confirmed by the server
+
+  function normalizeEntry(p) {
+    if (!p || !p.name || !p.sig) return null;
+    return { name: String(p.name), date: String(p.date || p.signed || ''), sig: String(p.sig) };
+  }
+  function loadLocal() {
+    try {
+      var raw = localStorage.getItem(CIRCLE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed.map(normalizeEntry).filter(Boolean);
+      }
+    } catch (e) {}
+    return [];
+  }
+  function saveLocal(list) {
+    try { localStorage.setItem(CIRCLE_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function sameEntry(a, b) {
+    return a.name === b.name && a.date === b.date && a.sig === b.sig;
+  }
+  function currentList() {
+    if (!serverList) return loadLocal();
+    var merged = serverList.slice();
+    pendingLocal.forEach(function (p) {
+      if (!merged.some(function (e) { return sameEntry(e, p); })) merged.push(p);
+    });
+    return merged;
+  }
+  function renderCircle() {
+    var list = currentList();
+    var ul = document.getElementById('circleList');
+    ul.innerHTML = '';
+    list.forEach(function (person) {
+      var li = document.createElement('li');
+      var left = document.createElement('div');
+      var n = document.createElement('span'); n.className = 'rname'; n.textContent = person.name;
+      var s = document.createElement('span');
+      s.className = 'rstat signed'; s.textContent = 'Signed — ' + person.date;
+      left.appendChild(n); left.appendChild(s);
+      li.appendChild(left);
+      var right = document.createElement('div'); right.className = 'rsig';
+      var im = document.createElement('img');
+      im.src = person.sig; im.alt = 'Signature of ' + person.name;
+      right.appendChild(im);
+      li.appendChild(right);
+      ul.appendChild(li);
+    });
+  }
+  function adoptServerList(list) {
+    if (!Array.isArray(list)) return false;
+    var before = JSON.stringify(serverList);
+    serverList = list.map(normalizeEntry).filter(Boolean);
+    // Anything pending that the server now holds is confirmed; drop it.
+    pendingLocal = pendingLocal.filter(function (p) {
+      return !serverList.some(function (e) { return sameEntry(e, p); });
+    });
+    saveLocal(currentList());
+    if (JSON.stringify(serverList) !== before) renderCircle();
+    return true;
+  }
+  function postToServer(entry) {
+    if (typeof fetch !== 'function' || location.protocol === 'file:') return;
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(entry)
+    }).then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+      .then(function (list) { adoptServerList(list); })
+      .catch(function () { /* stays pending locally and visible here; retried on later polls */ });
+  }
+  function fetchServer() {
+    if (typeof fetch !== 'function' || location.protocol === 'file:') return;
+    fetch(ENDPOINT, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+      .then(function (list) {
+        if (adoptServerList(list)) {
+          // Retry anything still unconfirmed, in case an earlier POST was lost.
+          pendingLocal.slice().forEach(postToServer);
+        }
+      })
+      .catch(function () { /* endpoint unreachable: keep showing the local list */ });
+  }
+  function shrinkSig() {
+    // Store a small copy of the drawn signature so every signature stays on the doc.
+    var out = document.createElement('canvas');
+    var targetW = 320;
+    var scale = targetW / pad.width;
+    out.width = targetW;
+    out.height = Math.round(pad.height * scale);
+    var octx = out.getContext('2d');
+    octx.drawImage(pad, 0, 0, out.width, out.height);
+    return out.toDataURL('image/png');
+  }
+  function addToCircle(name, dateStr) {
+    var entry = { name: name, date: dateStr, sig: shrinkSig() };
+    // Render it right now — no lag for the signer — then tell the server.
+    pendingLocal = pendingLocal.filter(function (p) { return p.name !== name; });
+    pendingLocal.push(entry);
+    if (!serverList) {
+      var list = loadLocal().filter(function (p) { return p.name !== name; });
+      list.push(entry);
+      saveLocal(list);
+    } else {
+      saveLocal(currentList());
+    }
+    renderCircle();
+    postToServer(entry);
+  }
+  renderCircle();
+  fetchServer();
+  setInterval(fetchServer, POLL_MS);
+
+  var signBtn = document.getElementById('signBtn');
+  signBtn.addEventListener('click', function () {
+    var name = document.getElementById('nameInput').value.trim();
+    var dateEl = document.getElementById('theirDate');
+    if (name && dateEl.textContent && dateEl.textContent.trim()) {
+      addToCircle(name, dateEl.textContent.trim());
+    }
+  });
+})();
+</script>
+</body>
+</html>
