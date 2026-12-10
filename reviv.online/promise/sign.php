@@ -33,7 +33,20 @@ function read_entries($file, $guard) {
         if ($line === $guard) continue;
         $e = json_decode($line, true);
         if (is_array($e) && isset($e['name']) && isset($e['date']) && isset($e['sig'])) {
-            $out[] = array('name' => $e['name'], 'date' => $e['date'], 'sig' => $e['sig']);
+            $row = array('name' => $e['name'], 'date' => $e['date'], 'sig' => $e['sig']);
+            if (isset($e['base']) && is_numeric($e['base']) && $e['base'] > 0 && $e['base'] <= 1) {
+                $row['base'] = round((float)$e['base'], 3);
+            }
+            if (isset($e['x']) && is_numeric($e['x']) && $e['x'] >= 0 && $e['x'] <= 1) {
+                $row['x'] = round((float)$e['x'], 3);
+            }
+            if (isset($e['y']) && is_numeric($e['y']) && $e['y'] >= 0 && $e['y'] <= 1) {
+                $row['y'] = round((float)$e['y'], 3);
+            }
+            if (!empty($e['locked'])) {
+                $row['locked'] = true;
+            }
+            $out[] = $row;
         }
     }
     return $out;
@@ -79,27 +92,53 @@ if (strpos($sig, 'data:image/png;base64,') !== 0 && strpos($sig, 'data:image/jpe
 if (strlen($sig) > $MAX_SIG_BYTES) fail(413, 'Signature image too large.');
 
 $entry = array('name' => $name, 'date' => $date, 'sig' => $sig);
+if (isset($in['base']) && is_numeric($in['base']) && $in['base'] > 0 && $in['base'] <= 1) {
+    $entry['base'] = round((float)$in['base'], 3);
+}
+if (isset($in['x']) && is_numeric($in['x']) && $in['x'] >= 0 && $in['x'] <= 1) {
+    $entry['x'] = round((float)$in['x'], 3);
+}
+if (isset($in['y']) && is_numeric($in['y']) && $in['y'] >= 0 && $in['y'] <= 1) {
+    $entry['y'] = round((float)$in['y'], 3);
+}
+if (!empty($in['locked'])) {
+    $entry['locked'] = true;
+}
 
 $fh = fopen($DATA_FILE, 'c+');
 if ($fh === false) fail(500, 'Store is not writable.');
 if (!flock($fh, LOCK_EX)) { fclose($fh); fail(500, 'Could not lock the store.'); }
 
 $entries = read_entries($DATA_FILE, $GUARD);
-if (count($entries) >= $MAX_ENTRIES) {
-    flock($fh, LOCK_UN); fclose($fh);
-    fail(409, 'The circle is full.');
-}
 
-// Append-only, but skip an exact duplicate (same name, date and signature) so
-// a retried POST after a lost response does not double-enter a signer.
-$duplicate = false;
-foreach ($entries as $e) {
+// The same signature (same name, date and image) posted again is an update —
+// its signer dragged it to a new spot on the page — so it replaces the old
+// entry in place instead of duplicating or being skipped.
+$match = -1;
+foreach ($entries as $i => $e) {
     if ($e['name'] === $entry['name'] && $e['date'] === $entry['date'] && $e['sig'] === $entry['sig']) {
-        $duplicate = true; break;
+        $match = $i; break;
     }
 }
 
-if (!$duplicate) {
+if ($match >= 0) {
+    if (!empty($entries[$match]['locked'])) {
+        // Locked: the signer set this signature's place for good. Its
+        // position never changes again — ignore the update entirely.
+    } else {
+        $entries[$match] = $entry;
+        rewind($fh);
+        ftruncate($fh, 0);
+        fwrite($fh, $GUARD . "\n");
+        foreach ($entries as $e) {
+            fwrite($fh, json_encode($e) . "\n");
+        }
+    }
+} else {
+    if (count($entries) >= $MAX_ENTRIES) {
+        flock($fh, LOCK_UN); fclose($fh);
+        fail(409, 'The circle is full.');
+    }
     fseek($fh, 0, SEEK_END);
     if (ftell($fh) === 0) fwrite($fh, $GUARD . "\n");
     fwrite($fh, json_encode($entry) . "\n");

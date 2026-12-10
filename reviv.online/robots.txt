@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /design/
 
 Sitemap: https://reviv.online/sitemap.xml
