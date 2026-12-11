@@ -45,7 +45,8 @@
   .bridge img.android { height: 16px; width: auto; vertical-align: -3px; }
   footer { margin-top: auto; width: 100%; border-top: 1px solid #E8E3DA; padding-top: 30px; font-size: 13px; color: #7A7F78; line-height: 1.9; }
   footer a { color: #A55540; text-decoration: none; }
-  .heart { color: #C86B52; }
+  .heart{color:#C86B52;display:inline-block;vertical-align:-2px;animation:boopboop 1.8s ease-in-out infinite;}
+  @keyframes boopboop{0%,100%{transform:scale(1)}10%{transform:scale(1.1)}20%{transform:scale(1)}30%{transform:scale(1.08)}42%,100%{transform:scale(1)}}
   @media (max-width: 640px) { .card { padding: 40px 30px; } }
   @media (min-width: 900px) { .card { max-width: 720px; padding: 40px 44px; } }
   .social { margin: 18px 0 12px; display: flex; gap: 24px; justify-content: center; }
@@ -177,7 +178,7 @@
     <div class="legal">
       <a href="/support">Support</a> &middot; <a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="/refund-policy">Refund Policy</a> &middot; <a href="/delete-account">Delete Account</a> &middot; <a href="/press">Press</a>
     </div>
-    &copy; 2026 <a href="https://reviv.online">reviv</a> &middot; WhiskWhere, built by reviv<br>with <span class="heart" role="img" aria-label="love">&hearts;</span> from Plattsburgh, New York
+    &copy; 2026 <a href="https://reviv.online">reviv</a> &middot; WhiskWhere, built by reviv<br>with <span class="heart" role="img" aria-label="love"><svg width="15" height="14" viewBox="0 0 32 30" aria-hidden="true" style="display:block;"><path fill="currentColor" d="M16 25.9 C14.1 25.7 11.9 23.6 8.9 20.4 C5.9 17.2 4 14.3 4 11.4 C4 7.4 7 4.4 10.7 4.4 C13.1 4.4 15.2 6 16 8.5 C16.8 6 18.9 4.4 21.3 4.4 C25 4.4 28 7.4 28 11.4 C28 14.3 26.1 17.2 23.1 20.4 C20.1 23.6 17.9 25.7 16 25.9 Z"/></svg></span> from Plattsburgh, New York
   </footer>
 
 <script>
