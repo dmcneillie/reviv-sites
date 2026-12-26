@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>From Luther's Table — for Tina</title>
+<style>
+  :root{
+    --bg:#fffcf7;
+    --surface:#ffffff;
+    --ink:#1c1917;
+    --muted:#57534e;
+    --soft:#78716c;
+    --accent:#92400e;
+    --accent-2:#b45309;
+    --line:#e7ddd0;
+    --quote-bg:#fff8ec;
+    --letter-bg:#ffffff;
+    --page-bg:#fffdf8;
+    --shadow:0 1px 3px rgba(28,25,23,.06), 0 10px 30px rgba(28,25,23,.05);
+    --book-shadow:0 2px 6px rgba(28,25,23,.07), 0 24px 50px rgba(28,25,23,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171412;
+      --surface:#221e1b;
+      --ink:#f5f0e8;
+      --muted:#d6cec2;
+      --soft:#a8a099;
+      --accent:#f0b26b;
+      --accent-2:#fbbf24;
+      --line:#3a332d;
+      --quote-bg:#26201b;
+      --letter-bg:#221e1b;
+      --page-bg:#201c19;
+      --shadow:0 1px 3px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25);
+      --book-shadow:0 2px 6px rgba(0,0,0,.35), 0 24px 50px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.65;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+  .wrap{
+    max-width:680px;
+    margin:0 auto;
+    padding:40px 22px 56px;
+  }
+
+  /* ---------- Book ---------- */
+  .book{
+    background:var(--page-bg);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--book-shadow);
+    overflow:hidden;
+    perspective:1400px;
+  }
+  .pages{
+    display:grid;
+  }
+  .page{
+    grid-area:1 / 1;
+    padding:40px 28px 44px;
+    min-height:520px;
+    display:flex;
+    flex-direction:column;
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+  }
+  .page.active{
+    visibility:visible;
+    opacity:1;
+    pointer-events:auto;
+  }
+  .page.turn-next{ animation:turnNext .45s ease both; transform-origin:left center; }
+  .page.turn-prev{ animation:turnPrev .45s ease both; transform-origin:right center; }
+  @keyframes turnNext{
+    from{ opacity:0; transform:rotateY(14deg) translateX(14px); }
+    to{ opacity:1; transform:rotateY(0) translateX(0); }
+  }
+  @keyframes turnPrev{
+    from{ opacity:0; transform:rotateY(-14deg) translateX(-14px); }
+    to{ opacity:1; transform:rotateY(0) translateX(0); }
+  }
+  .page-num{
+    margin-top:auto;
+    padding-top:28px;
+    text-align:center;
+    font-size:0.8rem;
+    letter-spacing:0.14em;
+    color:var(--soft);
+  }
+
+  /* Cover page */
+  .page-cover{
+    align-items:center;
+    text-align:center;
+    justify-content:center;
+  }
+  .ornament{
+    width:44px; height:2px;
+    background:var(--accent);
+    margin:0 auto 26px;
+    border-radius:2px;
+    opacity:.9;
+  }
+  h1{
+    font-size:2.35rem;
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    font-weight:750;
+    margin:0;
+  }
+  .subtitle{
+    margin:14px 0 0;
+    font-size:1.08rem;
+    color:var(--accent);
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .cover-note{
+    margin:26px auto 0;
+    max-width:400px;
+    color:var(--muted);
+    font-size:0.98rem;
+    line-height:1.7;
+  }
+
+  /* Text pages */
+  .page h2{
+    font-size:1.3rem;
+    line-height:1.25;
+    letter-spacing:-0.01em;
+    font-weight:700;
+    margin:0 0 16px;
+  }
+  .page p{
+    margin:0;
+    color:var(--muted);
+    font-size:1.04rem;
+    line-height:1.8;
+  }
+  .page p + p{ margin-top:16px; }
+  .page p strong{ color:var(--ink); }
+
+  /* Letter page */
+  .letter-text p{
+    color:var(--ink);
+    font-size:1.07rem;
+  }
+  .signoff{
+    margin-top:22px;
+    color:var(--accent);
+    font-weight:600;
+  }
+
+  /* Excerpt pages */
+  .excerpt-label{
+    font-size:0.92rem;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+  }
+  blockquote{
+    margin:0;
+    background:var(--quote-bg);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 22px;
+  }
+  blockquote p{
+    font-size:1.1rem;
+    line-height:1.8;
+    color:var(--ink);
+    margin:0;
+  }
+
+  /* Closing page */
+  .shelf-btn{
+    display:inline-block;
+    margin-top:22px;
+    background:var(--accent);
+    color:#fff;
+    font-weight:650;
+    font-size:1.02rem;
+    text-decoration:none;
+    border-radius:999px;
+    padding:13px 28px;
+    min-height:2.75rem;
+    box-shadow:var(--shadow);
+    transition:transform .15s ease;
+  }
+  .shelf-btn:hover{ transform:translateY(-1px); }
+  .closing-note{
+    margin-top:26px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:0.85rem;
+    line-height:1.6;
+    color:var(--soft);
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:22px;
+  }
+  .nav-btn{
+    appearance:none;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--ink);
+    font:inherit;
+    font-size:0.95rem;
+    font-weight:600;
+    border-radius:999px;
+    padding:10px 20px;
+    min-height:2.75rem;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    transition:opacity .2s ease, transform .15s ease;
+  }
+  .nav-btn:hover:not(:disabled){ transform:translateY(-1px); }
+  .nav-btn:disabled{ opacity:.35; cursor:default; box-shadow:none; }
+  .nav-btn:focus-visible, .dot:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+  }
+  .counter{
+    font-size:0.9rem;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:18px;
+  }
+  .dot{
+    appearance:none;
+    width:10px; height:10px;
+    min-height:10px;
+    border-radius:50%;
+    border:1px solid var(--accent);
+    background:transparent;
+    padding:0;
+    cursor:pointer;
+  }
+  .dot[aria-current="true"]{ background:var(--accent); }
+  .hint{
+    text-align:center;
+    margin:16px 0 0;
+    font-size:0.85rem;
+    color:var(--soft);
+  }
+
+  @media (min-width:640px){
+    .wrap{ padding:56px 28px 72px; }
+    h1{ font-size:2.9rem; }
+    .page{ padding:52px 44px 48px; min-height:560px; }
+    blockquote{ padding:28px 26px; }
+    blockquote p{ font-size:1.15rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="book" id="book">
+    <div class="pages" id="pages">
+
+      <!-- Page 1 · Cover -->
+      <section class="page page-cover active" aria-label="Cover">
+        <div>
+          <div class="ornament" aria-hidden="true"></div>
+          <h1>From Luther's Table</h1>
+          <p class="subtitle">For Tina — Merry Christmas</p>
+          <p class="cover-note">A few pages from Martin Luther's dinner table, five hundred years ago — turn the page to begin.</p>
+        </div>
+        <div class="page-num" aria-hidden="true">· 1 ·</div>
+      </section>
+
+      <!-- Page 2 · Letter -->
+      <section class="page" aria-label="A note from Dan">
+        <h2>A note before you start</h2>
+        <div class="letter-text">
+          <p>Tina — I came across this and thought of you. Five hundred years ago, the students who lived in Martin Luther's house wrote down everything he said at his dinner table. His wife Katie ran that house, and that table fed everybody — students, guests, the poor, whoever knocked. This is some of what they wrote down.</p>
+          <p>It comes from his table — seven volumes of it — and it's never been converted into English. Not all of it. So you get to be the first person to read it with me. Ever. In English.</p>
+          <p class="signoff">— Dan</p>
+        </div>
+        <div class="page-num" aria-hidden="true">· 2 ·</div>
+      </section>
+
+      <!-- Page 3 · What this is -->
+      <section class="page" aria-label="What this is">
+        <h2>What this is</h2>
+        <p>In the last fifteen years of Luther's life, his home in Wittenberg — an old monastery the prince had given him — was never quiet and never empty. At dinner, the talk ran from Scripture to farming to the news of the empire, and the young men at the table took notes. They called it the Table Talk. Thousands of these sayings survive. Strangely, the whole collection has never been fully translated into English — every English edition, including the ones still in print today, is only a selection. What follows is Luther himself, at his own table, in his own words.</p>
+        <div class="page-num" aria-hidden="true">· 3 ·</div>
+      </section>
+
+      <!-- Page 4 · At the table -->
+      <section class="page" aria-label="At the table">
+        <p class="excerpt-label">At the table</p>
+        <blockquote>
+          <p>When God giveth thee to eat, then eat; when he causeth thee to fast, have patience; giveth he honour, take it; hurt or shame, endure it.</p>
+        </blockquote>
+        <div class="page-num" aria-hidden="true">· 4 ·</div>
+      </section>
+
+      <!-- Page 5 · On patience -->
+      <section class="page" aria-label="On patience">
+        <p class="excerpt-label">On patience</p>
+        <blockquote>
+          <p>I must have patience with the Pope; I must have patience with heretics and seducers; I must have patience with the roaring courtiers; I must have patience with my servants; I must have patience with Kate my wife; to conclude, the patiences are so many, that my whole life is nothing but patience.</p>
+        </blockquote>
+        <div class="page-num" aria-hidden="true">· 5 ·</div>
+      </section>
+
+      <!-- Page 6 · On prayer -->
+      <section class="page" aria-label="On prayer">
+        <p class="excerpt-label">On prayer</p>
+        <blockquote>
+          <p>No human creature can believe how powerful prayer is, and what it is able to effect, but only those that have learned it by experience. I know, as often as I have earnestly prayed, that I have been richly heard, and have obtained more than I prayed for.</p>
+        </blockquote>
+        <div class="page-num" aria-hidden="true">· 6 ·</div>
+      </section>
+
+      <!-- Page 7 · Someday, all of it -->
+      <section class="page" aria-label="Someday, all of it">
+        <h2>Someday, all of it</h2>
+        <p>The complete Table Talk still waits in the old German and Latin of the scholars' edition — some seven thousand entries that no one has ever carried fully into English. Someday that should change. Until then, there's this — a few pages of it, turned through at your own pace, with your name on it.</p>
+        <p>And you don't have to wait to wander the whole thing. The shelf is yours too — all six volumes of the scholars' edition, the printed pages themselves. Take one down whenever you like; it picks up right where you left off. As the English comes, you'll be the first to read it.</p>
+        <p><a class="shelf-btn" href="https://muse.ai/peer/accept?preview=space&pv=lA0v8vvuBL-Sgva69GS-bQ#pc1.Cu4CCAIQmvuBw7y64QIaEHnwSbniskv9q7sKBn6CtY0iEC2EyFDLSEdGhImV7Yj-9YoqIEmBrBxUv3pH01cd9y5t5AuVmiHWQCGcllipudWDsXmPMIHfmICrNDiI5sqgrTRCIKEwkExtGguZEhraiNXexCXOMM7ev0L3FDVIoDDukfx_ShAZ8m9hS_lArIKl-tx97lRMUiBH_LteNktPQB07vbR6F_4A-Ers5FcjiBCxNPWVPQXtsVpOCg1EYW4gTWNOZWlsbGllEgRCbGlwIjcKIMcyuRFcbdZ9rD93pooc81ehAS4H8JobVbDXxliw-wZKEgppbWFnZS9qcGVnGI0sIIABKIABYgpzcGFjZV9vbmx5clsKVwoQxqvOgdgrQD-mrYvu9oDEvhIhVGhlIFNoZWxmIOKAlCBMdXRoZXIncyBUYWJsZSBUYWxrGiBLBLiLnQyBgoD8GKaujO09jaoVe85TZ6r5KHO63LxX4RACEkD_wFoGkSGWfvU3pgayM6kqKO-ysgGJJc78x1sJDEvg1MYftSXorlvkmaItww3uKRGjrjj72fztG_GPKt2Rrr8BUSD">Open the shelf &rarr;</a></p>
+        <p class="closing-note">Excerpts from the Table Talk of Martin Luther, translated by Captain Henry Bell (1651), public domain. The shelf holds the Weimar edition (1912–1921), page scans from archive.org.</p>
+        <div class="page-num" aria-hidden="true">· 7 ·</div>
+      </section>
+
+    </div>
+  </div>
+
+  <nav class="controls" aria-label="Book pages">
+    <button class="nav-btn" id="prevBtn" type="button" disabled>&larr; Back</button>
+    <span class="counter" id="counter" aria-live="polite">Page 1 of 7</span>
+    <button class="nav-btn" id="nextBtn" type="button">Next &rarr;</button>
+  </nav>
+  <div class="dots" id="dots" role="group" aria-label="Go to page"></div>
+  <p class="hint">Swipe, tap Next, or use the arrow keys to turn the pages.</p>
+
+</main>
+
+<script>
+(function(){
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var counter = document.getElementById('counter');
+  var dotsWrap = document.getElementById('dots');
+  var book = document.getElementById('book');
+  var current = 0;
+  var total = pages.length;
+
+  var dots = pages.map(function(_, i){
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'dot';
+    d.setAttribute('aria-label', 'Go to page ' + (i + 1));
+    d.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+    d.addEventListener('click', function(){ goTo(i); });
+    dotsWrap.appendChild(d);
+    return d;
+  });
+
+  function render(dir){
+    pages.forEach(function(p, i){
+      p.classList.toggle('active', i === current);
+      p.classList.remove('turn-next', 'turn-prev');
+    });
+    var active = pages[current];
+    if (dir === 'next') active.classList.add('turn-next');
+    if (dir === 'prev') active.classList.add('turn-prev');
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    nextBtn.textContent = current === total - 2 ? 'Finish →' : 'Next →';
+    counter.textContent = 'Page ' + (current + 1) + ' of ' + total;
+    dots.forEach(function(d, i){
+      d.setAttribute('aria-current', i === current ? 'true' : 'false');
+    });
+  }
+
+  function goTo(i, dir){
+    if (i < 0 || i >= total || i === current) { render(); return; }
+    if (!dir) dir = i > current ? 'next' : 'prev';
+    current = i;
+    render(dir);
+  }
+
+  prevBtn.addEventListener('click', function(){ goTo(current - 1, 'prev'); });
+  nextBtn.addEventListener('click', function(){ goTo(current + 1, 'next'); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') goTo(current + 1, 'next');
+    if (e.key === 'ArrowLeft') goTo(current - 1, 'prev');
+  });
+
+  var touchX = null;
+  book.addEventListener('touchstart', function(e){
+    touchX = e.changedTouches[0].clientX;
+  }, { passive:true });
+  book.addEventListener('touchend', function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (dx <= -48) goTo(current + 1, 'next');
+    else if (dx >= 48) goTo(current - 1, 'prev');
+    touchX = null;
+  }, { passive:true });
+
+  render();
+})();
+</script>
+</body>
+</html>
