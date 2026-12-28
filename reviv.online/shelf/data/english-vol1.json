@@ -1,6 +1,6 @@
 {
  "volume": 1,
- "source": "Translation batches 001–005 (Dec 15 & 28, 2026) — WA TR vol. 1, entries Nr. 1–19, printed pages 3–9. Leaf keys are archive.org leaf numbers (printed page = leaf − 47 in this range); batches 001–002 were originally keyed one leaf too high (by PDF page) and were re-keyed Dec 28, 2026.",
+ "source": "Translation batches 001–006 (Dec 15 & 28, 2026) — WA TR vol. 1, entries Nr. 1–24, printed pages 3–9. Leaf keys are archive.org leaf numbers (printed page = leaf − 47 in this range); batches 001–002 were originally keyed one leaf too high (by PDF page) and were re-keyed Dec 28, 2026.",
  "leaves": {
   "50": [
    {
@@ -211,6 +211,65 @@
      "The closing clause, \"da gehts mir\" (\"then it goes badly for me\"), is left unfinished as printed; the editors note \"scil. dahin\" — i.e., \"dahin\" (\"then I am done for\") is to be supplied.",
      "Remaining variants noted by the editors: on p. 8, Oben. reads \"Cum\" for \"Quando\"; Clm. omits one \"ein\" (before \"dictum Pauli\"); the parallels read \"da\" for \"so\" (Clm. \"do\"). On p. 9, the parallels read \"bis\" for \"ee\" (\"before\"); Clm. adds \"gar\" (after \"mich\"). Translated from the printed main text."
     ]
+   }
+  ],
+  "56": [
+   {
+    "flags": [
+     "\"Einen starken Possen reißen\" — literally \"to tear/play a strong trick or jest.\" The idiom means breaking the train of thought with a coarse joke; \"crack a strong joke\" is interpretive."
+    ],
+    "html": "<p>\"When I,\" said Doctor Martinus, \"am in thoughts that concern worldly government or the government of the household, I take a psalm or a saying of Paul and fall asleep over it. But the thoughts that come from the devil cost me something more; there I must <span class=\"q\" tabindex=\"0\" data-q=\"Original: einen starken Possen reißen — literally &quot;to tear/play a strong trick or jest.&quot; The idiom means breaking the train of thought with a coarse joke; this rendering is interpretive.\">crack a strong joke<sup>1</sup></span> until I tear myself free.\"</p>",
+    "nr": "Nr. 19 · Aurifaber's version",
+    "ref": "Printed page 9 · under the heading \"A remedy against useless thoughts\""
+   },
+   {
+    "flags": [
+     "After \"Romano\" the editors supply \"scil. dicit\" — \"that is, he says\" — as Ror. reads; the draft's phrasing follows the printed text with that supplement understood.",
+     "\"Impingibilem\" is Dietrich's unusual Latin coinage, \"un-paintable, that cannot be pictured\"; translated literally. The German dialect forms are kept as printed: \"on das\" = \"except that,\" \"konne\" = könne (\"could\"), \"eysene zeen\" = eiserne Zähne (\"iron teeth,\" cf. Dan. 7:19)."
+    ],
+    "html": "<p>Daniel depicts all kingdoms in the form of beasts, except that, <span class=\"q\" tabindex=\"0\" data-q=\"After Romano the editors supply scil. dicit — &quot;that is, he says&quot; — as one old copy reads; the phrasing here follows the printed text with that supplement understood.\">of the Roman kingdom<sup>1</sup></span>, he could not name it, could give it no shape, except that it has iron teeth; he depicts its face as <span class=\"q\" tabindex=\"0\" data-q=\"Original: impingibilem — Dietrich's unusual Latin coinage, &quot;un-paintable, that cannot be pictured&quot;; translated literally.\">one that cannot be pictured<sup>2</sup></span>.</p>",
+    "nr": "Nr. 20",
+    "ref": "Printed page 9"
+   },
+   {
+    "flags": [],
+    "html": "<p>They have said that by the Mass only the punishment of mortal sin and the guilt of venial sin are blotted out.</p>",
+    "nr": "Nr. 21",
+    "ref": "Printed page 9"
+   },
+   {
+    "flags": [
+     "\"Concedimus\" — the printed main text reads \"concedimus\" (\"we concede, we grant\"), and it is so translated above; but Oben., Bav., and Math. L. read \"contendimus\" (\"we contend, we assert\"), which would sharpen the verb from granting a point to maintaining it. (The editors also note that apparent parallels are frequent in the Tischreden; see the register under \"Huß.\")"
+    ],
+    "html": "<p>Hus attacked the pope as morally bad. We <span class=\"q\" tabindex=\"0\" data-q=\"Original: concedimus — &quot;we concede, we grant.&quot; Three old copies read contendimus, &quot;we contend, we assert,&quot; which would sharpen the verb from granting a point to maintaining it.\">concede<sup>1</sup></span> that he is morally bad and attack him as theologically bad — that is, we assail the pope's doctrine itself and his laws. Hus only found fault with obedience to the doctrine and the laws.</p>",
+    "nr": "Nr. 22",
+    "ref": "Printed page 9"
+   },
+   {
+    "flags": [
+     "\"Et merito\" — \"and deservedly.\" Seidemann reads \"ex\" for \"et\" (Ror. reads \"et\"), i.e. \"ex merito,\" \"by desert\"; the sense is much the same, and the draft follows the printed text.",
+     "\"Sues\" — Ror. reads \"porcos\" for \"sues\"; both words mean \"pigs/swine,\" so the variant does not change the sense. Translated from the printed main text."
+    ],
+    "html": "<p>The Gadarenes' pigs perish, and <span class=\"q\" tabindex=\"0\" data-q=\"Original: et merito — &quot;and deservedly.&quot; Seidemann reads ex for et (one old copy reads et), i.e. ex merito, &quot;by desert&quot;; the sense is much the same.\">deservedly<sup>1</sup></span>. Who gave them permission to keep pigs, since they were Jews? I think that they sold their <span class=\"q\" tabindex=\"0\" data-q=\"Original: sues — one old copy reads porcos for sues; both words mean &quot;pigs, swine,&quot; so the variant does not change the sense.\">pigs<sup>2</sup></span> to the Gentiles.</p>",
+    "nr": "Nr. 23",
+    "ref": "Printed page 9"
+   },
+   {
+    "flags": [
+     "\"Die burger haben in die spiess genomen\" — \"in\" here is the dialect form of \"ihnen,\" \"from them\": the citizens took the pikes from them (the Jews of the stone images) and gave halberds in exchange. The antecedent is carried by the context of the carved figures; the rendering is interpretive at that point. (\"Creutzgang\" = Kreuzgang, a cloister; \"Speier\" = Speyer.)"
+    ],
+    "html": "<p>At Speyer there is a beautiful cloister with stone images; the Jews all have halberds. When a certain man marvelled at this, another replied: I know the reason: the citizens <span class=\"q\" tabindex=\"0\" data-q=\"Original: die burger haben in die spiess genomen — &quot;in&quot; here is the dialect form of ihnen, &quot;from them&quot;: the citizens took the pikes from them (the Jews of the stone images) and gave halberds in exchange. The antecedent is carried by the context of the carved figures.\">took the pikes from them and gave halberds in exchange<sup>1</sup></span>.</p>",
+    "nr": "Nr. 24",
+    "ref": "Printed page 9"
+   },
+   {
+    "flags": [
+     "The editors note that this first Aurifaber piece is not found in the original manuscripts (\"Das erste Stück Aurifabers steht in den Urschriften nicht\"); for Mag. Johann Holstein (or Saxo) they refer to E. Kroker, Katharina von Bora, p. 189.",
+     "\"Kostfrei\" — literally \"free with board,\" i.e. generous in feeding and entertaining others; rendered \"hospitable.\""
+    ],
+    "html": "<p>M. <span class=\"q\" tabindex=\"0\" data-q=\"The editors note that this first Aurifaber piece is not found in the original manuscripts; for Mag. Johann Holstein (or Saxo) they refer to E. Kroker, Katharina von Bora, p. 189.\">Johann Holstein<sup>1</sup></span>, Dr. Luther's table companion, said to Dr. M. Luther: \"One can tell by a person's hands whether he is generous, <span class=\"q\" tabindex=\"0\" data-q=\"Original: kostfrei — literally &quot;free with board,&quot; generous in feeding and entertaining others; rendered &quot;hospitable.&quot;\">hospitable<sup>2</sup></span> and beneficent.\" And he meant that one could judge this from chiromancy. To this Dr. M. Luther answered and said: \"That is true; by the hand one can see whether someone is generous, for one must give out with the hand; with the feet one does not give.\"</p>",
+    "nr": "Nr. 24 · Aurifaber's version",
+    "ref": "Printed page 9 · under the heading \"Dr. M. Luther's defence of the generous hand\""
    }
   ]
  }
