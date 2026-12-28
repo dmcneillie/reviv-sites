@@ -1,6 +1,6 @@
 {
  "volume": 1,
- "source": "Translation batches 001–007 (Dec 15 & 28, 2026) — WA TR vol. 1, entries Nr. 1–29, printed pages 3–10. Leaf keys are archive.org leaf numbers (printed page = leaf − 47 in this range); batches 001–002 were originally keyed one leaf too high (by PDF page) and were re-keyed Dec 28, 2026.",
+ "source": "Translation batches 001–008 (Dec 15 & 28, 2026) — WA TR vol. 1, entries Nr. 1–34, printed pages 3–11. Leaf keys are archive.org leaf numbers (printed page = leaf − 47 in this range); batches 001–002 were originally keyed one leaf too high (by PDF page) and were re-keyed Dec 28, 2026.",
  "leaves": {
   "50": [
    {
@@ -325,6 +325,66 @@
     "html": "<p>The <span class=\"q\" tabindex=\"0\" data-q=\"Rev. 20:1 speaks of only one great chain, and Lyra's own gloss there is &quot;a great chain, that is, the multitude of cardinals and prelates&quot;; Luther's two chains and the two orders are his turn on Lyra.\">two chains<sup>1</sup></span> with which Satan is bound in the Apocalypse Lyra interprets as the two orders of Francis and Dominic.</p>",
     "nr": "Nr. 29",
     "ref": "Printed page 10"
+   }
+  ],
+  "58": [
+   {
+    "flags": [
+     "\"Suscitarem\" — the printed main text reads \"suscitarem\" (\"were to raise up\"), and it is so translated above; Ror., Oben., and Bav. read \"excitarem\" and Math. L. \"excitem,\" the same verb family and much the same sense. (The parallels also read \"propter odium\" for \"prae odio\" — \"because of hatred\" either way.)",
+     "After \"crederent\" the parallels add \"mihi\" (\"me\"), and Ror. expands the saying further: \"+ ja (?) quid mihi crederent, cum Christus Lazarum excitaverit?\" — \"yes (?), what would they believe me, when Christ raised Lazarus?\" The draft follows the printed text, without the addition."
+    ],
+    "html": "<p>If I were to <span class=\"q\" tabindex=\"0\" data-q=\"Original: suscitarem — the parallels read excitarem, &quot;were to raise up&quot; (Math. L.: excitem); the sense is much the same.\">raise<sup>1</sup></span> the dead — God preserve me from it — yet the papists, out of hatred toward me, <span class=\"q\" tabindex=\"0\" data-q=\"After crederent the parallels add mihi, &quot;me&quot;; Ror. expands the saying: &quot;yes (?), what would they believe me, when Christ raised Lazarus?&quot;\">would not believe<sup>2</sup></span>.</p>",
+    "nr": "Nr. 30",
+    "ref": "Printed page 11"
+   },
+   {
+    "flags": [
+     "\"Maiora\" — Math. L. omits the word, leaving \"but the gifts in the fathers were\" unfinished; the draft follows the printed text."
+    ],
+    "html": "<p>The apostles did more than the fathers, but the gifts in the fathers were <span class=\"q\" tabindex=\"0\" data-q=\"Original: maiora — Math. L. omits the word, leaving &quot;but the gifts in the fathers were&quot; unfinished; the draft follows the printed text.\">greater<sup>1</sup></span>.</p>",
+    "nr": "Nr. 31",
+    "ref": "Printed page 11"
+   },
+   {
+    "flags": [
+     "\"Bene distribuerunt\" — Ror. omits these opening words, beginning with the list of virtues itself; the draft follows the printed text. (The manuscript spells \"Temperancia\" for \"Temperantia,\" and Ror. adds \"die\" before each of the three German verbs. \"Neeret\" = nähret, \"nourishes\"; \"wehret\" = wehret, \"defends, wards off.\")"
+    ],
+    "html": "<p>They <span class=\"q\" tabindex=\"0\" data-q=\"Original: Bene distribuerunt — Ror. omits these opening words, beginning with the list of virtues itself; the draft follows the printed text.\">distributed<sup>1</sup></span> the four cardinal virtues well: temperance preserves the body, justice nourishes, fortitude defends, prudence governs everything.</p>",
+    "nr": "Nr. 32",
+    "ref": "Printed page 11"
+   },
+   {
+    "flags": [],
+    "html": "<p>\"The ancients,\" said D. M. L., \"set down four cardinal virtues: temperance, which preserves the body; justice, which nourishes; manliness or magnanimity, which defends; and wisdom, which governs everything.\"</p>",
+    "nr": "Nr. 32 · Aurifaber's version",
+    "ref": "Printed page 11 · under the heading \"Four cardinal virtues\""
+   },
+   {
+    "flags": [
+     "\"Sciverunt substantiam … regem spiritualem\" — the parallels (Ror., Oben., Bav., Math. L., Clm.) read \"noverunt\" (\"had come to know\") for \"sciverunt,\" omit \"substantiam,\" and read \"substantialiter\" (\"substantially\") for \"spiritualem\": \"the prophets had come to know that Christ would substantially be a king and a savior.\" The draft follows the printed text. (Smaller notes: Oben. and Bav. omit \"et\" before \"salvatorem\"; the parallels add \"eorum\" after \"dicta\" — \"their sayings\"; and Oben., Bav., Math. L., and Clm. omit \"esse\" after \"salvatorem.\")",
+     "\"Accidentia\" — the scholastic term \"accidents,\" everything about Christ that is not his substance; Aurifaber's version renders it \"Zufäll und Umstände,\" \"incidents and circumstances,\" and the draft's \"accidental circumstances\" follows that sense. Dan may prefer the plain technical word \"accidents.\" (The manuscript spells \"accidencia.\")",
+     "\"Deinde somniant de Angelis pia et iucunda\" — literally \"then they dream pious and pleasant things about angels.\" Aurifaber's version drops the clause and instead gives the prophets \"joyful, lovely thoughts\" about Christ himself; whether Luther meant the angels clause fondly or with a smile is left open."
+    ],
+    "html": "<p>The prophets <span class=\"q\" tabindex=\"0\" data-q=\"Original: sciverunt substantiam … regem spiritualem — the parallels read noverunt, &quot;had come to know,&quot; omit substantiam, and read substantialiter, &quot;substantially,&quot; for spiritualem: &quot;the prophets had come to know that Christ would substantially be a king and a savior.&quot; The draft follows the printed text.\">knew the substance: that Christ would be a spiritual king<sup>1</sup></span> and a savior, therefore also God, as the sayings show: \"You have put all things under his feet\" (Ps. 8:7). But I do not think they all knew the <span class=\"q\" tabindex=\"0\" data-q=\"Original: accidentia — the scholastic term &quot;accidents,&quot; everything about Christ that is not his substance; Aurifaber's version renders it &quot;incidents and circumstances.&quot; This rendering follows that sense; Dan may prefer the plain technical word &quot;accidents.&quot;\">accidental circumstances<sup>2</sup></span>. I believe they were preserved in faith like our children, who simply believe that God is savior; then they <span class=\"q\" tabindex=\"0\" data-q=\"Original: deinde somniant de Angelis pia et iucunda — literally &quot;then they dream pious and pleasant things about angels.&quot; Aurifaber's version drops the clause and instead gives the prophets &quot;joyful, lovely thoughts&quot; about Christ himself; whether Luther meant the angels clause fondly or with a smile is left open.\">dream pious and pleasant things about angels<sup>3</sup></span>.</p>",
+    "nr": "Nr. 33",
+    "ref": "Printed page 11"
+   },
+   {
+    "flags": [
+     "The Jeremiah quotation — in the Bible, the words \"The LORD our righteousness\" are the name given to Jerusalem in Jer. 33:16; the name as spoken of the king himself stands in Jer. 23:6. The translation follows Aurifaber's text as printed, which cites Jer. 33:16.",
+     "\"Schlecht und einfältig\" — here \"schlecht\" has its older sense \"plain, simple\" (not \"bad\"), and \"einfältig\" is \"in childlike simplicity\"; rendered \"simply and in childlike simplicity.\""
+    ],
+    "html": "<p>\"The prophets knew that Christ, when he came, would deliver those who believed in him from the eternal curse, and that for that reason he would also have to be true, natural God, as some of their prophecies clearly and plainly show; as Isaiah 7 calls him Immanuel, that is, God with us (Isa. 7:14); Jeremiah, chapter 33, says: '<span class=\"q\" tabindex=\"0\" data-q=\"The saying as Jeremiah 33:16 — in the Bible the words &quot;The LORD our righteousness&quot; are the name given to Jerusalem in Jer. 33:16; the name as spoken of the king himself stands in Jer. 23:6. The translation follows Aurifaber's text as printed.\">They will call him, the LORD, who is our righteousness<sup>1</sup></span>' (Jer. 33:16), etc.</p><p>But as for the accidents and circumstances — how, or in what manner, he was to deliver the human race from the eternal curse — it seems to me all the prophets did not properly know that. I think they and other pious hearts in the people of Israel were preserved in faith like our children, who <span class=\"q\" tabindex=\"0\" data-q=\"Original: schlecht und einfältig — here schlecht has its older sense &quot;plain, simple&quot; (not &quot;bad&quot;), and einfältig is &quot;in childlike simplicity.&quot;\">simply and in childlike simplicity<sup>2</sup></span> believe that Christ is our savior and God, and have joyful, lovely thoughts about it too.\"</p>",
+    "nr": "Nr. 33 · Aurifaber's version",
+    "ref": "Printed page 11 · under the heading \"The prophets' knowledge of Christ\""
+   },
+   {
+    "flags": [
+     "\"Denn er fasset auch\" — \"for he also grasps / takes in\"; the entry breaks off mid-sentence at the foot of this page and continues on printed p. 12, beyond this batch, so the clause is left unfinished here and the verb's exact sense (\"comprehends,\" \"includes,\" \"takes in\") cannot be settled until the continuation is in hand. (Smaller variants: Bav. and Clm. read \"nec\" for \"et non\" — \"nor inferior,\" the same sense; Clm. omits \"illa.\")"
+    ],
+    "html": "<p>I believe Balaam is certainly damned, who nevertheless had the highest revelation, and one not inferior to Daniel's, for he also <span class=\"q\" tabindex=\"0\" data-q=\"Original: denn er fasset auch — &quot;for he also grasps / takes in&quot;; the entry breaks off mid-sentence at the foot of this page and continues on printed p. 12, beyond this batch, so the clause is left unfinished here.\">takes in …<sup>1</sup></span></p>",
+    "nr": "Nr. 34",
+    "ref": "Printed page 11"
    }
   ]
  }
