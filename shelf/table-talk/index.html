@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>The Shelf — Luther's Table Talk</title>
+<style>
+  /* The Shelf wears Tina's gift colors — white and reviv blue —
+     in both color schemes. */
+  :root{
+    --bg:#fbfcfd;
+    --surface:#ffffff;
+    --text:#1d2733;
+    --dim:#5a6a76;
+    --border:#e3e9ed;
+    --accent:#46b7d1;
+    --accent-dark:#2b7f96;
+    --on-accent:#ffffff;
+    --radius:12px;
+    --page-text:#1d2733;
+    --page-dim:#5a6a76;
+    --error:#b3261e;
+  }
+  *{box-sizing:border-box}
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+  .wrap{ max-width:768px; margin:0 auto; padding:40px 16px 56px; }
+
+  /* ---------- Shelf view ---------- */
+  header.shelf-head{ text-align:center; padding-top:8px; }
+  header.shelf-head h1{ font-size:2.25rem; font-weight:600; letter-spacing:-0.01em; margin:0; line-height:1.15; }
+  header.shelf-head .sub{ margin:8px 0 0; font-size:1rem; color:var(--dim); }
+  header.shelf-head .count{ margin:4px 0 0; font-size:0.875rem; color:var(--dim); }
+  .back-link{ display:inline-block; margin-top:14px; color:var(--accent-dark); font-weight:600; text-decoration:none; font-size:0.95rem; }
+  .back-link:hover{ text-decoration:underline; }
+  .loading-note{ padding:40px 0; text-align:center; color:var(--dim); margin:0; }
+  .error-note{ padding:40px 0; text-align:center; color:var(--error); margin:0; }
+
+  .resume-wrap{ max-width:576px; margin:0 auto; padding:16px 0 24px; text-align:center; }
+  .resume-btn{
+    appearance:none; width:100%; border:none; cursor:pointer;
+    border-radius:var(--radius); background:var(--accent); color:var(--on-accent);
+    padding:12px 20px; font:inherit; font-size:1rem; font-weight:600;
+  }
+
+  .shelf-case{
+    border-radius:8px 8px 0 0;
+    background:linear-gradient(to bottom,#ffffff,#eef6f9);
+    border:1px solid var(--border);
+    border-bottom:none;
+    padding:24px 12px 0;
+  }
+  .books{ display:grid; grid-template-columns:repeat(3,1fr); align-items:end; justify-items:center; column-gap:12px; row-gap:32px; }
+  .book-cell{ width:100%; max-width:150px; display:flex; flex-direction:column; align-items:center; }
+  .book{
+    appearance:none; position:relative; width:100%;
+    aspect-ratio:2/3.45;
+    display:flex; flex-direction:column; align-items:center;
+    overflow:hidden; border:none; cursor:pointer;
+    border-radius:2px 6px 6px 2px;
+    padding:12px 8px; text-align:center;
+    box-shadow:6px 8px 16px rgba(29,39,51,.35);
+    transition:transform .12s ease;
+    font:inherit; color:#ffffff;
+  }
+  .book:active{ transform:scale(.98); }
+  .book:focus-visible, .btn:focus-visible, .pill:focus-visible, .resume-btn:focus-visible{
+    outline:2px solid var(--accent-dark); outline-offset:2px;
+  }
+  .book .b-luther{ font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.18em; color:rgba(255,255,255,.8); }
+  .book .b-title{ padding-top:4px; font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:rgba(255,255,255,.8); }
+  .book .b-roman{ padding-top:8px; font-size:1.875rem; font-weight:600; color:#ffffff; line-height:1.1; }
+  .book .b-rule{ margin-top:8px; height:1px; width:75%; background:rgba(255,255,255,.65); }
+  .book .b-sub{ padding-top:8px; font-size:10px; line-height:1.3; color:rgba(255,255,255,.92); }
+  .book .b-years{ margin-top:auto; font-size:11px; color:rgba(255,255,255,.72); }
+  .book .b-progress{ position:absolute; left:0; right:0; bottom:0; height:6px; background:rgba(0,0,0,.35); }
+  .book .b-progress > span{ display:block; height:100%; background:#ffffff; }
+  .book-caption{ padding-top:8px; margin:0; text-align:center; font-size:0.75rem; color:var(--dim); }
+  .shelf-board{
+    height:20px; border-radius:0 0 2px 2px;
+    background:linear-gradient(to bottom,#46b7d1,#2b7f96 55%,#1f6076);
+    box-shadow:0 18px 28px rgba(29,39,51,.25);
+  }
+  .shelf-shadow{ margin:0 auto; height:12px; width:92%; background:rgba(29,39,51,.16); filter:blur(6px); }
+  .shelf-foot{ max-width:672px; margin:0 auto; padding-top:32px; text-align:center; font-size:0.875rem; line-height:1.7; color:var(--dim); }
+
+  /* ---------- Reader view ---------- */
+  .reader{ display:none; }
+  .reader.open{ display:block; }
+  .reader-head{
+    position:sticky; top:0; z-index:10;
+    background:rgba(251,252,253,.95); backdrop-filter:blur(6px);
+    margin:0 -16px; padding:8px 16px 10px;
+  }
+  .reader-head .row{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; }
+  .btn{
+    appearance:none; border:1px solid var(--border); background:transparent; color:var(--text);
+    border-radius:var(--radius); padding:8px 12px; font:inherit; font-size:0.875rem; font-weight:500;
+    cursor:pointer; text-decoration:none; display:inline-block;
+  }
+  .btn:disabled{ opacity:.4; cursor:default; }
+  .btn-accent{ color:var(--accent-dark); }
+  .reader-title{ padding-top:8px; text-align:center; }
+  .reader-title .t1{ margin:0; font-size:0.875rem; font-weight:600; }
+  .reader-title .t2{ margin:0; font-size:0.75rem; color:var(--dim); }
+  .toggle{ display:flex; justify-content:center; gap:4px; padding-top:10px; }
+  .pill{
+    appearance:none; border-radius:999px; padding:6px 16px; min-height:2rem;
+    font:inherit; font-size:0.875rem; font-weight:500; cursor:pointer;
+    border:1px solid var(--border); background:transparent; color:var(--dim);
+  }
+  .pill[aria-pressed="true"]{ background:var(--accent); color:#ffffff; border-color:var(--accent); }
+
+  .reader-main{ padding:12px 0; }
+  .scan-figure{
+    margin:0; border-radius:var(--radius); background:var(--surface); padding:8px;
+    border:1px solid var(--border);
+    box-shadow:0 14px 30px rgba(29,39,51,.16);
+  }
+  .scan-figure img{ display:block; margin:0 auto; max-height:68vh; width:auto; max-width:100%; object-fit:contain; }
+  .scan-caption{ padding:8px 0 2px; text-align:center; font-size:0.875rem; color:var(--page-dim); margin:0; }
+  .scan-failed{ padding:64px 16px; text-align:center; font-size:1rem; color:var(--page-dim); margin:0; }
+  .scan-failed a{ color:var(--accent-dark); font-weight:500; }
+  .text-article{
+    border-radius:var(--radius); background:var(--surface); color:var(--page-text);
+    border:1px solid var(--border);
+    padding:24px 20px; box-shadow:0 14px 30px rgba(29,39,51,.16);
+  }
+  .text-article .body{ white-space:pre-line; font-size:1rem; line-height:1.75; margin:0; }
+  .text-article .note{ padding-top:24px; font-size:0.875rem; color:var(--page-dim); margin:0; }
+  .source-line{ padding-top:16px; text-align:center; font-size:0.875rem; color:var(--dim); margin:0; }
+  .source-line a{ color:var(--accent-dark); }
+
+  .reader-foot{
+    position:sticky; bottom:0; z-index:10;
+    background:rgba(251,252,253,.95); backdrop-filter:blur(6px);
+    margin:0 -16px; padding:8px 16px 12px;
+  }
+  .reader-foot .row{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .jump{ display:flex; align-items:center; gap:6px; }
+  .jump label{ font-size:0.875rem; color:var(--dim); }
+  .jump input{
+    width:64px; border:1px solid var(--border); background:transparent; color:var(--text);
+    border-radius:var(--radius); padding:8px; text-align:center; font:inherit; font-size:0.875rem;
+  }
+  .jump-error{ padding-top:6px; text-align:center; font-size:0.8rem; color:var(--error); margin:0; min-height:1em; }
+
+  /* ---------- Side by side + English ---------- */
+  .wrap.wide{ max-width:1120px; }
+  .pagewrap.split{ display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:860px){ .pagewrap.split{ grid-template-columns:1fr; } }
+  .english-card{
+    border-radius:var(--radius); background:var(--surface); color:var(--page-text);
+    border:1px solid var(--border);
+    padding:20px 22px; box-shadow:0 14px 30px rgba(29,39,51,.16);
+  }
+  .english-kicker{ margin:0 0 6px; font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-dark); }
+  .entry{ padding:14px 0 6px; border-top:1px solid var(--border); }
+  .entry:first-child{ border-top:none; padding-top:2px; }
+  .entry h3{ margin:0 0 2px; font-size:.95rem; font-weight:700; color:var(--text); }
+  .entry .ref{ margin:0 0 8px; font-size:.78rem; color:var(--dim); }
+  .entry p{ margin:0 0 10px; font-size:.98rem; line-height:1.75; }
+  .aurif{ margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); }
+  .aurif .aurif-label{ margin:0 0 6px; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+  .q{ border-bottom:2px dotted var(--accent-dark); cursor:help; position:relative; }
+  .q sup{ font-size:.62em; font-weight:700; color:var(--accent-dark); }
+  .q:focus{ outline:2px solid var(--accent-dark); outline-offset:2px; }
+  .q::after{
+    content:attr(data-q);
+    position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%);
+    width:250px; max-width:70vw;
+    background:#1d2733; color:#f2f7f9; padding:10px 12px; border-radius:10px;
+    font-size:.8rem; line-height:1.5; font-weight:400; text-align:left;
+    opacity:0; pointer-events:none; transition:opacity .15s ease; z-index:40;
+    box-shadow:0 10px 24px rgba(29,39,51,.35);
+    white-space:normal;
+  }
+  .q:hover::after, .q:focus::after{ opacity:1; }
+  .flags{ margin:4px 0 10px; }
+  .flags-btn{ appearance:none; background:none; border:none; padding:4px 0; min-height:0; font:inherit; font-size:.82rem; font-weight:600; color:var(--accent-dark); cursor:pointer; text-align:left; }
+  .flags-body{ padding:2px 0 4px; }
+  .flags-body p{ margin:0 0 8px; font-size:.85rem; line-height:1.6; color:var(--page-dim); }
+  .english-none{ margin:0; font-size:.95rem; line-height:1.7; color:var(--page-dim); }
+
+  @media (min-width:640px){
+    .wrap{ padding-top:48px; }
+    header.shelf-head h1{ font-size:2.5rem; }
+    .shelf-case{ padding:24px 24px 0; }
+    .books{ column-gap:16px; }
+    .book{ aspect-ratio:2/3.1; }
+    .book .b-roman{ padding-top:12px; font-size:2.25rem; }
+    .book .b-rule{ margin-top:12px; }
+    .book .b-sub{ padding-top:12px; font-size:11px; line-height:1.45; }
+    .text-article{ padding:24px 32px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ SHELF VIEW ============ -->
+  <div id="shelfView">
+    <header class="shelf-head">
+      <h1>Luther&rsquo;s Table Talk</h1>
+      <p class="sub">The Weimar edition — Tischreden 1531–1546, printed Weimar 1912–1921.</p>
+      <p class="count">Six volumes · 4,463 pages</p>
+      <a class="back-link" href="/tina/">&larr; Back to Tina&rsquo;s gift</a>
+    </header>
+
+    <div class="resume-wrap" id="resumeWrap" hidden>
+      <button class="resume-btn" id="resumeBtn" type="button"></button>
+    </div>
+
+    <section aria-label="The shelf" style="padding-top:8px">
+      <div class="shelf-case">
+        <div class="books" id="books"></div>
+      </div>
+      <div class="shelf-board"></div>
+      <div class="shelf-shadow" aria-hidden="true"></div>
+    </section>
+
+    <footer class="shelf-foot">
+      <p>Take any volume down and it opens where you last stopped. The reading runs words only — no blank pages, no covers — and every page links back to its scanned original on archive.org. The machine-read text is taken from the blackletter print and is garbled in places, so the scan is always the authority. The English is being made page by page, working from the printed page, and appears beside the scan wherever it has been made.</p>
+    </footer>
+  </div>
+
+  <!-- ============ READER VIEW ============ -->
+  <section class="reader" id="reader" aria-label="Reader">
+    <div class="reader-head">
+      <div class="row">
+        <button class="btn" id="backBtn" type="button">&larr; Back to the shelf</button>
+        <a class="btn btn-accent" id="originalLink" href="#" target="_blank" rel="noopener">Original &nearr;</a>
+      </div>
+      <div class="reader-title">
+        <p class="t1" id="readerTitle">Volume 1</p>
+        <p class="t2" id="readerWhere">&hellip;</p>
+      </div>
+      <div class="toggle" role="group" aria-label="Page view">
+        <button class="pill" id="pillSplit" type="button" aria-pressed="true">Side by side</button>
+        <button class="pill" id="pillScan" type="button" aria-pressed="false">Scanned page</button>
+        <button class="pill" id="pillText" type="button" aria-pressed="false">Machine-read text</button>
+      </div>
+    </div>
+
+    <div class="reader-main">
+      <p class="loading-note" id="readerStatus">Taking the volume down&hellip;</p>
+
+      <div class="pagewrap" id="pageWrap">
+      <figure class="scan-figure" id="scanFigure" hidden>
+        <img id="scanImg" alt="" />
+        <p class="scan-caption" id="scanCaption">Loading the scanned page&hellip;</p>
+        <p class="scan-failed" id="scanFailed" hidden>The scanned page couldn&rsquo;t be loaded here. <a id="scanFailedLink" href="#" target="_blank" rel="noopener">See it on archive.org</a></p>
+      </figure>
+
+      <article class="english-card" id="englishCard" hidden>
+        <p class="english-kicker">English</p>
+        <div id="englishBody"></div>
+        <p class="english-none" id="englishNone" hidden>This page hasn&rsquo;t been translated yet. The English is being made page by page, working from the printed page itself — and this is where it will appear.</p>
+      </article>
+
+      <article class="text-article" id="textArticle" hidden>
+        <p class="body" id="textBody"></p>
+        <p class="note">Machine-read from the blackletter print; garbled in places. The scanned page is the authority.</p>
+      </article>
+      </div>
+
+      <p class="source-line" id="sourceLine" hidden>Source: <a id="sourceLink" href="#" target="_blank" rel="noopener">this page on archive.org</a> — <span id="sourceBand"></span>.</p>
+    </div>
+
+    <div class="reader-foot">
+      <div class="row">
+        <button class="btn" id="prevBtn" type="button">&larr; Previous</button>
+        <form class="jump" id="jumpForm">
+          <label for="jumpInput">Page</label>
+          <input id="jumpInput" inputmode="numeric" autocomplete="off" />
+          <button class="btn" type="submit">Go</button>
+        </form>
+        <button class="btn" id="nextBtn" type="button">Next &rarr;</button>
+      </div>
+      <p class="jump-error" id="jumpError" role="alert"></p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var CLOTH = ['#7a2e2a','#2f4f3e','#2c3a56','#3a6ea5','#54304d','#275a5c'];
+  var ROMAN = ['I','II','III','IV','V','VI'];
+  var VOLUMES = [
+    { n:1, id:'werketischreden10201luthuoft', band:'Erster Band',    subtitle:'Tischreden aus der ersten Hälfte der dreißiger Jahre',   years:'1912',      pages:692 },
+    { n:2, id:'werketischreden10202luthuoft', band:'Zweiter Band',   subtitle:'Tischreden von 1531/32 — Fortsetzung des ersten Bandes', years:'1912–1921', pages:722 },
+    { n:3, id:'werketischreden103luthuoft',   band:'Dritter Band',   subtitle:'Tischreden aus den dreißiger Jahren',                    years:'1912–1921', pages:773 },
+    { n:4, id:'werketischreden10204luthuoft', band:'Vierter Band',   subtitle:'Tischreden aus den Jahren 1538–1540',                    years:'1912–1921', pages:773 },
+    { n:5, id:'werketischreden10205luthuoft', band:'Fünfter Band',   subtitle:'Tischreden aus den Jahren 1540–1544',                    years:'1919',      pages:753 },
+    { n:6, id:'werketischreden10206luthuoft', band:'Sechster Band',  subtitle:'Tischreden aus verschiedenen Jahren',                    years:'1921',      pages:750 }
+  ];
+
+  var booksEl = document.getElementById('books');
+  var shelfView = document.getElementById('shelfView');
+  var resumeWrap = document.getElementById('resumeWrap');
+  var resumeBtn = document.getElementById('resumeBtn');
+  var readerEl = document.getElementById('reader');
+  var readerStatus = document.getElementById('readerStatus');
+  var readerTitle = document.getElementById('readerTitle');
+  var readerWhere = document.getElementById('readerWhere');
+  var originalLink = document.getElementById('originalLink');
+  var pillScan = document.getElementById('pillScan');
+  var pillText = document.getElementById('pillText');
+  var pillSplit = document.getElementById('pillSplit');
+  var pageWrap = document.getElementById('pageWrap');
+  var englishCard = document.getElementById('englishCard');
+  var englishBody = document.getElementById('englishBody');
+  var englishNone = document.getElementById('englishNone');
+  var wrapEl = document.querySelector('.wrap');
+  var scanFigure = document.getElementById('scanFigure');
+  var scanImg = document.getElementById('scanImg');
+  var scanCaption = document.getElementById('scanCaption');
+  var scanFailed = document.getElementById('scanFailed');
+  var scanFailedLink = document.getElementById('scanFailedLink');
+  var textArticle = document.getElementById('textArticle');
+  var textBody = document.getElementById('textBody');
+  var sourceLine = document.getElementById('sourceLine');
+  var sourceLink = document.getElementById('sourceLink');
+  var sourceBand = document.getElementById('sourceBand');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var jumpForm = document.getElementById('jumpForm');
+  var jumpInput = document.getElementById('jumpInput');
+  var jumpError = document.getElementById('jumpError');
+  var backBtn = document.getElementById('backBtn');
+
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function savedLeaf(n){ var v = lsGet('shelf-leaf-vol' + n); return v === null ? null : parseInt(v, 10); }
+
+  function indexForLeaf(pages, leaf){
+    var exact = -1, next = -1;
+    for (var i = 0; i < pages.length; i++){
+      if (pages[i].leaf === leaf){ exact = i; break; }
+      if (next < 0 && pages[i].leaf > leaf) next = i;
+    }
+    if (exact >= 0) return exact;
+    if (next >= 0) return next;
+    return Math.max(0, pages.length - 1);
+  }
+
+  var cache = {}; // vol n -> filtered pages array
+  function loadVolume(vol){
+    if (cache[vol.n]) return Promise.resolve(cache[vol.n]);
+    return fetch('data/vol' + vol.n + '.json')
+      .then(function(res){ if (!res.ok) throw new Error('load'); return res.json(); })
+      .then(function(pages){ cache[vol.n] = pages; return pages; });
+  }
+
+  var englishCache = {}; // vol n -> { leafString: [entries] }
+  function loadEnglish(vol){
+    if (englishCache[vol.n] !== undefined) return Promise.resolve(englishCache[vol.n]);
+    return fetch('data/english-vol' + vol.n + '.json')
+      .then(function(res){ if (!res.ok) throw new Error('none'); return res.json(); })
+      .then(function(d){ englishCache[vol.n] = d.leaves || {}; return englishCache[vol.n]; })
+      .catch(function(){ englishCache[vol.n] = {}; return {}; });
+  }
+
+  /* ---------- Shelf ---------- */
+  function buildShelf(){
+    booksEl.innerHTML = '';
+    var last = null;
+    try { last = JSON.parse(lsGet('shelf-last') || 'null'); } catch(e){}
+    VOLUMES.forEach(function(vol){
+      var leaf = savedLeaf(vol.n);
+      var cell = document.createElement('div');
+      cell.className = 'book-cell';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'book';
+      b.style.background =
+        'linear-gradient(100deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 7%, rgba(255,255,255,0.07) 12%, rgba(0,0,0,0) 22%), linear-gradient(160deg, ' +
+        CLOTH[vol.n - 1] + ', ' + CLOTH[vol.n - 1] + ')';
+      var resumeIdx = null;
+      if (leaf !== null){
+        // position is approximate until the volume's data loads; caption uses stored step if present
+        var step = lsGet('shelf-step-vol' + vol.n);
+        resumeIdx = step === null ? null : parseInt(step, 10);
+      }
+      b.setAttribute('aria-label',
+        resumeIdx !== null
+          ? 'Open Volume ' + vol.n + ', ' + vol.subtitle + ', resume at page ' + (resumeIdx + 1) + ' of ' + vol.pages
+          : 'Open Volume ' + vol.n + ', ' + vol.subtitle);
+      b.innerHTML =
+        '<span class="b-luther">Luther</span>' +
+        '<span class="b-title">Tischreden</span>' +
+        '<span class="b-roman">' + ROMAN[vol.n - 1] + '</span>' +
+        '<span class="b-rule" aria-hidden="true"></span>' +
+        '<span class="b-sub"></span>' +
+        '<span class="b-years">' + vol.years + '</span>';
+      b.querySelector('.b-sub').textContent = vol.subtitle;
+      if (resumeIdx !== null){
+        var pct = Math.round(((resumeIdx + 1) / vol.pages) * 100);
+        var bar = document.createElement('span');
+        bar.className = 'b-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        bar.innerHTML = '<span style="width:' + pct + '%"></span>';
+        b.appendChild(bar);
+      }
+      b.addEventListener('click', function(){ openVolume(vol); });
+      var cap = document.createElement('p');
+      cap.className = 'book-caption';
+      cap.textContent = resumeIdx !== null ? ('Page ' + (resumeIdx + 1) + ' of ' + vol.pages) : (vol.pages + ' pages');
+      cell.appendChild(b);
+      cell.appendChild(cap);
+      booksEl.appendChild(cell);
+
+      if (last && last.volume === vol.n && resumeIdx !== null){
+        resumeWrap.hidden = false;
+        resumeBtn.textContent = 'Pick up Volume ' + vol.n + ' where you left off — page ' + (resumeIdx + 1) + ' of ' + vol.pages;
+        resumeBtn.onclick = function(){ openVolume(vol); };
+      }
+    });
+  }
+
+  /* ---------- Reader ---------- */
+  var current = null; // { vol, pages, idx, view }
+  var scanState = 'loading';
+
+  function openVolume(vol){
+    shelfView.style.display = 'none';
+    readerEl.classList.add('open');
+    wrapEl.classList.add('wide');
+    readerStatus.hidden = false;
+    readerStatus.textContent = 'Taking the volume down…';
+    scanFigure.hidden = true;
+    englishCard.hidden = true;
+    textArticle.hidden = true;
+    sourceLine.hidden = true;
+    window.scrollTo(0, 0);
+    Promise.all([loadVolume(vol), loadEnglish(vol)]).then(function(results){
+      var pages = results[0];
+      var leaf = savedLeaf(vol.n);
+      var idx = leaf === null ? 0 : indexForLeaf(pages, leaf);
+      current = { vol: vol, pages: pages, idx: idx, view: 'split' };
+      readerStatus.hidden = true;
+      render();
+    }).catch(function(){
+      readerStatus.hidden = false;
+      readerStatus.textContent = 'That volume would not come down just now — go back and try again.';
+    });
+  }
+
+  function closeReader(){
+    readerEl.classList.remove('open');
+    wrapEl.classList.remove('wide');
+    shelfView.style.display = '';
+    current = null;
+    buildShelf();
+    window.scrollTo(0, 0);
+  }
+
+  function sourceUrl(vol, leaf){ return 'https://archive.org/details/' + vol.id + '/page/n' + leaf + '/mode/1up'; }
+  function scanUrl(vol, leaf){ return 'https://archive.org/download/' + vol.id + '/page/n' + leaf + '.jpg'; }
+
+  function render(){
+    if (!current) return;
+    var vol = current.vol;
+    var entry = current.pages[current.idx];
+    var total = current.pages.length;
+    readerTitle.textContent = 'Volume ' + vol.n + ' · ' + vol.band;
+    readerWhere.textContent = 'Page ' + (current.idx + 1) + ' of ' + total +
+      (entry.printed !== null && entry.printed !== undefined && entry.printed !== '' ? ' · printed page ' + entry.printed : '');
+    var src = sourceUrl(vol, entry.leaf);
+    originalLink.href = src;
+    sourceLink.href = src;
+    sourceBand.textContent = 'Weimar edition, ' + vol.band;
+    sourceLine.hidden = false;
+
+    pillSplit.setAttribute('aria-pressed', current.view === 'split' ? 'true' : 'false');
+    pillScan.setAttribute('aria-pressed', current.view === 'scan' ? 'true' : 'false');
+    pillText.setAttribute('aria-pressed', current.view === 'text' ? 'true' : 'false');
+
+    var split = current.view === 'split';
+    pageWrap.classList.toggle('split', split);
+    englishCard.hidden = !split;
+    if (split || current.view === 'scan'){
+      textArticle.hidden = true;
+      scanFigure.hidden = false;
+      scanState = 'loading';
+      scanFailed.hidden = true;
+      scanImg.style.display = '';
+      scanCaption.hidden = false;
+      scanCaption.textContent = 'Loading the scanned page…';
+      scanImg.alt = entry.printed
+        ? 'Scanned page ' + entry.printed + ' of Volume ' + vol.n + ' (scan page ' + (entry.leaf + 1) + ' of the original)'
+        : 'Scanned original page ' + (entry.leaf + 1) + ' of Volume ' + vol.n;
+      scanImg.src = scanUrl(vol, entry.leaf);
+      scanFailedLink.href = src;
+      if (split) renderEnglish();
+    } else {
+      scanFigure.hidden = true;
+      textArticle.hidden = false;
+      textBody.textContent = (entry.text || '').trim();
+    }
+
+    prevBtn.disabled = current.idx <= 0;
+    nextBtn.disabled = current.idx >= total - 1;
+    jumpError.textContent = '';
+
+    lsSet('shelf-leaf-vol' + vol.n, String(entry.leaf));
+    lsSet('shelf-step-vol' + vol.n, String(current.idx));
+    lsSet('shelf-last', JSON.stringify({ volume: vol.n, leaf: entry.leaf, ts: Date.now() }));
+  }
+
+  function entryHtml(e){
+    var h = '<div class="entry"><h3>' + e.nr + '</h3>';
+    if (e.ref) h += '<p class="ref">' + e.ref + '</p>';
+    h += e.html;
+    if (e.aurifaber){
+      h += '<div class="aurif"><p class="aurif-label">' + (e.aurifaber_label || "Aurifaber's version") + '</p>' + e.aurifaber + '</div>';
+    }
+    if (e.flags && e.flags.length){
+      h += '<div class="flags"><button type="button" class="flags-btn" aria-expanded="false">Wording notes (' + e.flags.length + ') — the why, and the original words</button><div class="flags-body" hidden>' +
+        e.flags.map(function(f, i){ return '<p>' + (i + 1) + '. ' + f + '</p>'; }).join('') + '</div></div>';
+    }
+    return h + '</div>';
+  }
+
+  function renderEnglish(){
+    if (!current) return;
+    var leaves = englishCache[current.vol.n] || {};
+    var entries = leaves[String(current.pages[current.idx].leaf)];
+    if (entries && entries.length){
+      englishNone.hidden = true;
+      englishBody.innerHTML = entries.map(entryHtml).join('');
+    } else {
+      englishBody.innerHTML = '';
+      englishNone.hidden = false;
+    }
+  }
+
+  function goTo(idx){
+    if (!current) return;
+    if (idx < 0) idx = 0;
+    if (idx > current.pages.length - 1) idx = current.pages.length - 1;
+    current.idx = idx;
+    render();
+  }
+
+  scanImg.addEventListener('load', function(){
+    scanState = 'ready';
+    scanCaption.hidden = true;
+  });
+  scanImg.addEventListener('error', function(){
+    if (!current || (current.view !== 'scan' && current.view !== 'split')) return;
+    scanState = 'failed';
+    scanImg.style.display = 'none';
+    scanCaption.hidden = true;
+    scanFailed.hidden = false;
+  });
+  pillSplit.addEventListener('click', function(){ if (current){ current.view = 'split'; render(); } });
+  pillScan.addEventListener('click', function(){ if (current){ current.view = 'scan'; render(); } });
+  pillText.addEventListener('click', function(){ if (current){ current.view = 'text'; render(); } });
+  englishBody.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.flags-btn') : null;
+    if (!b) return;
+    var body = b.nextElementSibling;
+    if (!body) return;
+    var open = body.hidden;
+    body.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  prevBtn.addEventListener('click', function(){ goTo(current.idx - 1); });
+  nextBtn.addEventListener('click', function(){ goTo(current.idx + 1); });
+  backBtn.addEventListener('click', closeReader);
+  jumpForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!current) return;
+    var target = parseInt(jumpInput.value, 10);
+    if (!isFinite(target) || target < 1 || target > current.pages.length){
+      jumpError.textContent = 'Enter a page between 1 and ' + current.pages.length + '.';
+      return;
+    }
+    jumpError.textContent = '';
+    jumpInput.value = '';
+    goTo(target - 1);
+  });
+  document.addEventListener('keydown', function(e){
+    if (!current) return;
+    if (e.key === 'ArrowRight') goTo(current.idx + 1);
+    if (e.key === 'ArrowLeft') goTo(current.idx - 1);
+  });
+
+  buildShelf();
+})();
+</script>
+</body>
+</html>
