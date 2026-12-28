@@ -1,0 +1,188 @@
+{
+ "volume": 1,
+ "source": "Translation batches 001–004 (Dec 15 & 28, 2026) — WA TR vol. 1, entries Nr. 1–18, printed pages 3–8. Leaf keys are archive.org leaf numbers (printed page = leaf − 47 in this range); batches 001–002 were originally keyed one leaf too high (by PDF page) and were re-keyed Dec 28, 2026.",
+ "leaves": {
+  "50": [
+   {
+    "nr": "Nr. 1",
+    "ref": "Printed page 3 · Veit Dietrich's notes",
+    "html": "<p>Shiloh — that is, the one who <span class=\"q\" tabindex=\"0\" data-q=\"Original word: fortunificans — Dietrich's own Latin coinage, &quot;fortune-bringing.&quot; Luther's Bible renders Shiloh (Genesis 49:10) as &quot;der Held,&quot; the Hero.\">brings fortune<sup>1</sup></span>; he who is to do it.</p>",
+    "flags": [
+     "\"Sylo\" is Dietrich's spelling of Shiloh (Gen. 49:10), which Luther's Bible rendering gives as \"der Held,\" the Hero — hence the saying is a note on that verse. \"Fortunificans\" is Dietrich's own unusual Latin coinage (\"fortune-making/bringing\"); translated literally. The German tail, \"der es thun sol,\" = \"who shall do it.\""
+    ]
+   },
+   {
+    "nr": "Nr. 2",
+    "ref": "Printed page 3",
+    "html": "<p>Under civil law a kingdom does not stand in a book, but in divine authority, because the greatest sins remain unpunished. So too in theology: the smallest sins are corrected; Zwingli and Oecolampadius, who are great sinners, go off unpunished; with them nothing is accomplished. Our Lord God shows me in this what he wills. All things in life are shadows of things to come. Laws do not punish princes, because they cannot — and that is why our Lord God does it himself. <span class=\"q\" tabindex=\"0\" data-q=\"The page reads &quot;Hie&quot; — &quot;Here.&quot; Two of the old copies agree; a reading &quot;Sie&quot; cannot be entirely ruled out from the type, but the sense is the same either way.\">Here<sup>1</sup></span> the jurists can only catch gnats; the great bumblebees tear through. Therefore empires do not stand in laws and books.</p>",
+    "aurifaber_label": "Aurifaber's version, as printed on the same page",
+    "aurifaber": "<p>\"A worldly government,\" said Dr. M. Luther one time, \"is preserved not by laws and statutes alone, but by divine authority. God preserves it, for otherwise the greatest sins in the world would remain unpunished. Just as we too, in theology, punish only the smallest sins. Zwingli and Oecolampadius, who are great sinners, tear through; with them one accomplishes nothing. Our Lord God shows in the laws what his will is — how evil should and must be punished — and because the laws do not punish great princes and lords (for they cannot do it; they are too weak), our Lord God will do it himself one day. In this life the jurists can only catch gnats and flies with their laws, but the great bumblebees and wasps tear through as through a spider's web and want to go unpunished. Of this the heathen too, such as Cato, have said: <em>Dat veniam corvis, vexat censura columbas</em> — 'Censure pardons the ravens and harasses the doves.' Therefore God must hold sway over the government, and governments are protected and preserved not by laws and books alone, but by God.\"</p>",
+    "flags": [
+     "\"Hie konnen die juristen…\" — the page reads \"Hie\" (\"Here\"), and the apparatus notes the witnesses Oben. and Bav. also read \"Hie\"; a reading \"Sie\" cannot be entirely excluded from the type, but the sense and translation are unaffected.",
+     "Aurifaber's version attributes the Latin tag to \"Cato\"; the Weimar editors identify it as Juvenal, Satires 2.63. Translated as printed. (The editors also note Zwingli died 11 Oct. and Oecolampadius 24 Nov. 1531, and both are spoken of as living — so this saying dates before late autumn 1531.)"
+    ]
+   },
+   {
+    "nr": "Nr. 3",
+    "ref": "Printed pages 3–4",
+    "html": "<p>In a woman there are failings of strength and of mind. The failing of strength is tolerated, because men support them; the failing of mind <span class=\"q\" tabindex=\"0\" data-q=\"Original: desideramus — &quot;we miss, we feel the lack of.&quot; Aurifaber's version read it as &quot;we wish for,&quot; which makes little sense in context; &quot;we regret&quot; follows the meaning.\">we regret<sup>1</sup></span>, but we ought also to bear with their ways.</p>",
+    "flags": [
+     "The crux is \"defectum ingenii desideramus\" (Aurifaber: \"Den Mangel am Verstande sollen wir ihnen wünschen\"). Desideramus most plausibly means \"we miss / feel the lack of,\" hence \"we regret\" in the draft; a literal \"we wish for\" reading (which Aurifaber's \"wünschen\" follows) makes little sense in context. (Variants noted by the editors: Oben., Bav., Math. L. read the plural \"tolerantur\" and \"debemus\"; translated from the printed main text.)"
+    ]
+   }
+  ],
+  "51": [
+   {
+    "nr": "Nr. 3 · Aurifaber's version",
+    "ref": "Printed page 4 · under the heading \"What they are created for\"",
+    "html": "<p>\"God created man and woman: the woman for multiplying, by bearing children; the man for nourishing and defending. But the world turns it around: it misuses women for unchastity, and men's protection for tyranny. Women lack strength and powers of the body, and understanding. The lack of bodily strength one should tolerate, for men are to support them. The lack of understanding we regret in them, yet we should bear their manners and ways with reason, guide them, 1 Peter 3:7, and hold something to their credit — as St. Peter teaches: 'You husbands, live with your wives with understanding, and give honor to the wife, as to the weaker vessel, as fellow heirs of the grace of life, etc.'\"</p>",
+    "flags": []
+   },
+   {
+    "nr": "Nr. 4",
+    "ref": "Printed page 4",
+    "html": "<p>Philosophy is, as it were, the theology of the Gentiles and of reason.</p>",
+    "flags": []
+   },
+   {
+    "nr": "Nr. 5",
+    "ref": "Printed page 4",
+    "html": "<p>Maximilian's wife was intercepted by the Frenchman. The Venetians, in a Passion play, presented the person of the Emperor Maximilian in the guise of a huntsman: he reached into his purse — it was <span class=\"q\" tabindex=\"0\" data-q=\"Original: locherit — the manuscript's dialect form (the editors mark it sic) for löcherig, &quot;full of holes.&quot;\">full of holes<sup>1</sup></span>. The Doge of Venice, by contrast, walked along: he reached into his purse, and the ducats fell out <span class=\"q\" tabindex=\"0\" data-q=\"The machine read this word as &quot;feiten&quot;; settled from the page itself as seiten, &quot;at the sides&quot; — the ducats spill because the purse is overfull.\">at the sides<sup>2</sup></span>, so full was it. The Florentines painted Maximilian sitting on a crab, with this inscription: <em>Tendimus in Latium</em> — \"We are making our way to Latium.\" And they had him searched for at midday, with burning wisps of straw, under the benches in the street. But see how beautifully God avenged this arrogance through his grandson Charles!</p>",
+    "flags": [
+     "\"Locherit\" is the manuscript's dialect form (the editors mark it sic); = \"löcherig,\" full of holes. The brackets in the source's \"Max[imiliani\" / \"Maximil[ianum\" are the editors' expansions of manuscript abbreviations, kept as printed.",
+     "\"Zun seiten\" — the machine text reads \"feiten\"; settled from the page image as Fraktur long-ſ, \"seiten\" (\"at the sides\"), which the sense (ducats spilling from an overfull purse) confirms; small residual doubt noted.",
+     "\"Latium\": the editors note the manuscript text reads \"Lacium\"; the line is Virgil, Aeneid 1.204. Translated from the printed text. (The wife is Anne of Brittany, married to Maximilian I by proxy in 1490, who in 1491 let Charles VIII of France persuade her to give him her hand instead; by \"Charles\" Luther probably means Charles V's hard siege and subjugation of Florence in 1530.)"
+    ]
+   },
+   {
+    "nr": "Nr. 6",
+    "ref": "Printed page 4",
+    "html": "<p>It is not the punishment that makes the martyr, but the cause, says Augustine against the Donatists.</p>",
+    "flags": []
+   },
+   {
+    "nr": "Nr. 7",
+    "ref": "Printed page 4",
+    "html": "<p>Marriage is found in all of nature, because in all creatures there is male and female. Even trees are married, and <span class=\"q\" tabindex=\"0\" data-q=\"Original: gemmae — can mean &quot;gems, precious stones&quot; or &quot;buds.&quot; &quot;Gems&quot; is used because the saying descends through the orders of nature — creatures, trees, then rocks and stones — but &quot;buds&quot; (belonging with the trees) cannot be ruled out.\">gems<sup>1</sup></span> likewise. So too among rocks and stones there is marriage.</p>",
+    "flags": [
+     "\"Gemmae\" can mean \"gems, precious stones\" or \"buds\"; rendered \"gems\" here because the saying descends through the orders of nature — creatures, trees, then rocks and stones — but \"buds\" (belonging with the trees) cannot be ruled out.",
+     "Manuscript spellings and variants noted by the editors: the manuscript text reads \"Eciam\" for \"Etiam\" (Math. L. reads \"Ita\"); Ror. has \"natura\" written above a deleted \"creatura\"; the parallels abbreviate the last sentence to \"sic lapides etc.\" Translated from the printed main text."
+    ]
+   },
+   {
+    "nr": "Nr. 8",
+    "ref": "Printed page 4",
+    "html": "<p>The Master of the Sentences and Origen were sincere in faith, and yet superstitious.</p>",
+    "flags": [
+     "The editors identify \"Magister Sententiarum\" (the Master of the Sentences) as Peter Lombard. Manuscript spellings differ from the printed text: the manuscript reads \"synceri\" for \"sinceri,\" and \"Origines,\" where other copies read \"Origenes\"; some read \"sed\" for \"et\" before \"tamen.\" Translated from the printed main text; the sense is unaffected."
+    ]
+   }
+  ],
+  "52": [
+   {
+    "nr": "Nr. 9",
+    "ref": "Printed page 5",
+    "html": "<p>If the devil knows the art of <span class=\"q\" tabindex=\"0\" data-q=\"Original: ex Christo facere iudicem — &quot;to make a judge out of Christ.&quot; The machine text of this entry was heavily garbled; every word was settled from the printed page itself.\">making a judge out of Christ<sup>1</sup></span> and of obscuring Christ, then he can do more besides. If I were a devil and could do that, I would give all theologians plenty to do.</p>",
+    "flags": [
+     "The machine text of this entry is heavily garbled; every word was settled from the page image (checked at 400 dpi), including the Latin \"ex Christo facere iudicem\" — \"to make a judge out of Christ\": Luther's charge is that the devil turns Christ from savior into judge and so darkens him. The early New High German forms are Dietrich's and are kept as printed: \"kunst kan\" (\"knows the art\"), \"wer\" = wäre (\"were\"), \"kondt\" = könnte (\"could\")."
+    ]
+   },
+   {
+    "nr": "Nr. 10",
+    "ref": "Printed page 5",
+    "html": "<p>Adam was mistaken in Cain, Isaac in Esau, Jacob in Joseph, Joseph in Ephraim; it turned out otherwise for all of them than they had thought. Joseph is called the only son of his old age, although Jacob begot other sons after him; I think this comes about because Rachel <span class=\"q\" tabindex=\"0\" data-q=\"Original: duxerit — &quot;had married, had taken.&quot; Three old copies read dixerit, &quot;had said&quot; — which is why Aurifaber's version below runs &quot;Rachel said.&quot; The translation follows the printed text.\">had married him<sup>1</sup></span> when he already saw that he was an old man and had thought he would never take a wife.</p>",
+    "aurifaber_label": "Aurifaber's version, as printed on the same page — \"The greatest people err\"",
+    "aurifaber": "<p>\"Adam was mistaken in Cain, for he thought he would be the man who would help the human race again and crush the serpent's head. Isaac was mistaken in Esau, Jacob in Reuben, Joseph in Manasseh, etc. It turned out otherwise for all of them than they had thought. Only Joseph is called a son whom Jacob begot in his old age, although he begot others after him. But I think it comes from this: that Rachel said, when she saw that he was now old, he would never take another wife again.\"</p>",
+    "flags": [
+     "\"Duxerit\" — the printed main text reads \"duxerit\" (\"had married, had taken\"), and it is so translated above; but Oben., Bav., and Math. L. read \"dixerit\" (\"had said\"), and the editors note that Aurifaber, too, read \"dixerit\" in his exemplar — which is why his version runs \"daß Rachel sagte\" (\"that Rachel said\"). The two readings give different explanations of Gen. 37:3.",
+     "Aurifaber's version names different sons than Dietrich's text: Jacob errs in Reuben and Joseph in Manasseh (Dietrich: Jacob in Joseph, Joseph in Ephraim), and it spells out Adam's hope — the man who would crush the serpent's head (Gen. 3:15) — where Dietrich leaves it implicit. Each version is translated as printed.",
+     "Manuscript details noted by the editors: before \"Esau\" the manuscript first wrote \"Jacob,\" then struck it out; the manuscript reads \"dicit\" for \"dicitur\" (the parallels have \"dicitur\" correctly); the parallels omit \"mit\" in \"anderst mit gangen.\" Translated from the printed main text."
+    ]
+   },
+   {
+    "nr": "Nr. 11",
+    "ref": "Printed page 5",
+    "html": "<p>The ten categories in the Gospel of Matthew, chapter 3: Substance is the divine revelation — that Father, Son, and Holy Spirit reveal themselves in Christ's baptism. Quantity is how great it is in comparison with others: that the Majesty himself descended, with heaven opened — not an angel, not Moses. So the matter is shown in the definition; here the greatness of the thing is treated. Quality: how altogether lovely and friendly it was as it happened. No sign of wrath, no weapons, no thunder, etc.; that is the <span class=\"q\" tabindex=\"0\" data-q=\"Original: color — the rhetorical term for the &quot;coloring&quot; or lights in which a thing is presented. Luther's point: at the baptism everything is gentleness, with no sign of wrath.\">color<sup>2</sup></span>. Relation can be antithesis. It can also be relation in this: that God and man, sinner and justifier, are united — that he became Father. Action is the fruits that follow; Passion, what one suffers over it; When: always; Where: everywhere; Position: that some teach, others hear and are taught.</p>",
+    "flags": [
+     "Luther says \"ten categories\" (the Aristotelian praedicamenta), but only nine headings are actually named in the printed text — habitus is missing. The editors note the ten are not specially highlighted in Dietrich's text; the copy Ror. writes the numbers 1–10 over them. Translated as printed.",
+     "\"Color\" is the rhetorical term — the \"coloring\" or lights in which a thing is presented; Luther's point is that at the baptism everything is gentleness, with no sign of wrath. (The remaining variants in the apparatus — Clm.'s \"Angeli,\" \"cum,\" \"daruber,\" Ror.'s \"wird\" for \"wurdt,\" etc. — do not change the sense.)"
+    ]
+   },
+   {
+    "nr": "Nr. 12",
+    "ref": "Printed pages 5–6",
+    "html": "<p><span class=\"q\" tabindex=\"0\" data-q=\"Original heading: Encomium mulierum — Dietrich's own heading for the saying; Ror., Oben., and Math. L. print the saying without it.\">A praise of women<sup>1</sup></span>. The Holy Spirit praises women. The examples are Judith, Esther, Sarah; and among the heathen, Lucretia and Artemisia are praised. There can be no marriage without women. The remedy for fornication is to take a wife; a wife is a delightful companion of life. Women are wont to bear and raise children; they manage the household; they are inclined to mercy — for they were created by God for this: to bear children, to delight their husbands, to show mercy.</p>",
+    "flags": [
+     "\"Encomium mulierum\" (\"A praise of women\") is Dietrich's own heading for the saying; the editors note that Ror., Oben., and Math. L. print it without the heading. (The parallels' word-order variant \"esse non\" for \"nullum esse\" does not change the sense.)"
+    ]
+   }
+  ],
+  "53": [
+   {
+    "nr": "Nr. 12 · Aurifaber's version",
+    "ref": "Printed page 6 · under the heading \"Another about women — what they are created for\"",
+    "html": "<p>\"The Holy Spirit praises women — Judith, Esther, Sarah, etc. — and among the heathen Lucretia and Artemisia are praised. Marriage cannot exist without women, nor can the world. Becoming married is a medicine against whoredom; it restrains it to some degree, for flesh and blood remains, after its kind, unclean for ever and ever — <span class=\"q\" tabindex=\"0\" data-q=\"Original: bis man mit Schaufeln über ihm herschläget — the picture is of earth being shovelled onto a grave: flesh and blood stays unclean until death and burial.\">until the shovels are beaten down over it<sup>1</sup></span>. A wife is a friendly, gracious, and entertaining companion of life. Women bear children and raise them, rule the house, and deal out in good order what a man brings in and earns, so that it is kept with care and not wasted uselessly, but each is given what is due him. Therefore they are also called by the Holy Spirit the house's honor — that they should be the honor, ornament, and adornment of the house. They are inclined to mercy, for they were also created by God principally for this: to bear children, and to be their husbands' delight and joy, and to be merciful.\"</p>",
+    "flags": [
+     "\"Bis man mit Schaufeln über ihm herschläget\" — \"until the shovels are beaten down over it\": the picture is of earth being shovelled onto a grave, i.e., flesh and blood stays unclean until death and burial. Translated with the picture kept, as printed."
+    ]
+   },
+   {
+    "nr": "Nr. 13",
+    "ref": "Printed page 6",
+    "html": "<p>There is a singular <span class=\"q\" tabindex=\"0\" data-q=\"Original: πληροφορἰα (plerophoria), Greek in Dietrich's text — &quot;full assurance&quot; (cf. 1 Thess. 1:5; Heb. 6:11). Aurifaber's version keeps the word as &quot;Plerophoria&quot; alongside &quot;certainty.&quot;\">full assurance<sup>1</sup></span> in John; he speaks of it as if it were already before his nose. So too with Paul — so that it may be plain that Christ did not say in vain: \"He shall be to me a chosen vessel.\" There he made him a Doctor. He too speaks of it with such certainty. Therefore, when one reads Paul, one may heed his words with a good conscience. In all my life I have read no more earnest writing.</p>",
+    "aurifaber_label": "Aurifaber's version, as printed on the same page — \"St. John and Paul were especially certain of their teaching\"",
+    "aurifaber": "<p>\"In St. Paul and John there was a singular, excellent certainty and full assurance; they speak of it as if it were already before their eyes. Therefore Christ does not say in vain: 'He (St. Paul) shall be to me a chosen vessel.' There he made him a Doctor; therefore he speaks of the matter with such certainty. Whoever reads Paul may build on his words with a good conscience; indeed, in all my life I have not read more earnest writing.</p><p>John, in his Gospel, describes Christ — that he is the right, true, natural God — a priori, from the front, from the beginning: 'In the beginning was the Word, etc.' And: 'Whoever praises and honors me, honors the Father also.' But Paul describes him a posteriori, from the effect — from what follows after, and from the work — as when he says: 'They tempted Christ in the wilderness, etc.'; therefore Christ is the right, true God; and Acts 20: 'Take heed therefore unto yourselves, etc.'</p>",
+    "flags": [
+     "\"Πληροφορἰα\" (plerophoria) is Greek in Dietrich's text: \"full assurance\" (cf. 1 Thess. 1:5; Heb. 6:11). Aurifaber keeps the word as \"Plerophoria\" alongside \"Gewißheit\" (certainty).",
+     "The closing paragraph of Aurifaber's version (John a priori, Paul a posteriori) is marked by the editors with the note \"Das Folgende ist Nr. 1178\" — the passage is also catalogued in this edition as Nr. 1178. It is translated here as printed, as part of this version. (Ror.'s variants — \"fur augen\" for \"fur der nasen,\" and its expanded ending — do not change the sense.)"
+    ]
+   },
+   {
+    "nr": "Nr. 14",
+    "ref": "Printed pages 6–7",
+    "html": "<p>Galatians 5: \"We through the Spirit, by faith, wait for the righteousness\" — that is: here we remain heretics and sinners; nothing else will come of it; but in the Spirit we are saints. If I had been a Jew, I would have torn Paul to pieces.</p>",
+    "flags": [
+     "The saying quotes Gal. 5:5 in a shortened form; the editors note the manuscript text reads \"iusticiam\" for \"iustitiam,\" and that Luther spoke on this verse also at Nr. 629. Dietrich's \"kezer\" is his spelling of Ketzer, \"heretics\" — the contrast is between what we remain here, in outward judgment, and what we are in the Spirit.",
+     "In the manuscript, the word \"wolt\" (\"would\") was written after \"ich\" in the last sentence and struck out again; the sense is unaffected."
+    ]
+   }
+  ],
+  "54": [
+   {
+    "nr": "Nr. 15",
+    "ref": "Printed page 7",
+    "html": "<p>The <span class=\"q\" tabindex=\"0\" data-q=\"Original: sententia — the pronouncement, what the prophets declared; executio is its carrying out: what stands written in the prophets was carried into effect in the apostles.\">sentence<sup>1</sup></span> is in the prophets; the execution is in the apostles.</p>",
+    "flags": [
+     "\"Sententia\" is the pronouncement — what the prophets declared; \"executio\" is its carrying out: what stands written in the prophets was carried into effect in the apostles. (Bav. and Math. L. omit \"est\"; the sense is the same.)"
+    ]
+   },
+   {
+    "nr": "Nr. 16",
+    "ref": "Printed page 7",
+    "html": "<p>To merit <span class=\"q\" tabindex=\"0\" data-q=\"Original: ex congruo — the scholastic term, merit &quot;by congruity&quot; or fittingness, as opposed to merit by condignity (ex condigno).\">by congruity<sup>1</sup></span> is to do good works not according to the intention of the commandment, but according to the substance of the deed.</p>",
+    "flags": [
+     "\"Ex congruo\" is the scholastic term — merit \"by congruity\" or fittingness, as opposed to merit by condignity (ex condigno); Luther states the definition only to expose it: the deed's outward substance is made to count, not the commandment's intention. The parallels read \"praecipientis\" (\"of the one who commands\") for \"praecepti\" (\"of the commandment\"); Math. L. reads \"percipientis.\" The sense is close either way."
+    ]
+   },
+   {
+    "nr": "Nr. 17",
+    "ref": "Printed page 7",
+    "html": "<p>I think that <span class=\"q\" tabindex=\"0\" data-q=\"Original: Philippus — Philip Melanchthon, whose interest in astrology was well known.\">Philip<sup>1</sup></span> busies himself with astrology, just as I drink a strong draught of beer when I have heavy thoughts.</p>",
+    "flags": [
+     "\"Philippus\" is Philip Melanchthon, whose interest in astrology was well known; Luther compares it, half in jest, to his own strong beer when thoughts weigh on him — each man has his way of dealing with a heavy mind. (The parallels recast the Latin in the accusative, \"Philippum astrologiam tractare,\" and some omit \"graves\"; the sense is unaffected.)"
+    ]
+   },
+   {
+    "nr": "Nr. 18",
+    "ref": "Printed pages 7–8",
+    "html": "<p>The faith and life of little children, too, is the best, because they have only the word. We old fools have hell and hellish fire; we dispute about the word, which they believe with pure faith, without disputation; yet at last we must hold to the word alone, like them. But this too is a trick of Satan — that through our business we come away from the word, without ourselves knowing how. Therefore it is far best to die soon, etc.</p><p>We must be certain of our cause, and grasp it more certainly than <span class=\"q\" tabindex=\"0\" data-q=\"Nicholas of Lyra, the great medieval Bible commentator, famous above all for his literal — &quot;historical&quot; — exposition of Scripture.\">Lyra<sup>1</sup></span>; therefore many passages which they expounded by allegory, we expound historically.</p><p>Often the authority of Gregory and of the others has moved me. For it was not the pope who ruled the church, but Gregory, Jerome, Augustine, and Ambrose. The pope has remained only in judicial controversies. As it is said in the Decree, \"that Jerome, etc.\" But there is none among the doctors so <span class=\"q\" tabindex=\"0\" data-q=\"Original: leydlich — Dietrich's unusual form, most plausibly leidlich in an older sense, &quot;capable, excellent.&quot; The parallels read &quot;so&quot; for the second &quot;als.&quot; The passage is praise of Ambrose throughout; this word is left for Dan to settle at review.\">eminent<sup>2</sup></span> as Ambrose. Origen was quite a monk. Augustine is the chief; he is the one who treated the subjects. But Ambrose would have been sharper still, had he lived in the time of Pelagius; he exercised Augustine and sharpened him. We too shall come away from the article of justification, for we must spend day and night with Duke George and the Anabaptists — so justification is left behind. Thus they too passed from the principal cause to a less principal cause.</p>",
+    "flags": [
+     "\"Lyra\" is Nicholas of Lyra, the great medieval Bible commentator, famous above all for his literal — \"historical\" — exposition of Scripture; Luther says his own party must hold the sense still more certainly than Lyra did.",
+     "\"Leydlich\" — in the sentence \"es ist keiner aus den doctoribus als leydlich als Ambrosius\" (\"there is none among the doctors so leydlich as Ambrose\"), the word is Dietrich's unusual form, most plausibly leidlich in an older sense, \"capable, excellent\"; rendered \"so eminent as.\" The parallels read \"so\" for the second \"als.\" The passage is praise of Ambrose throughout, but Dan may want to settle this word at review.",
+     "The parallels diverge from Dietrich's text in this entry more than usual (the editors warn of this): Ser. ends the saying at \"bald gestorben etc.,\" and Ror. and the other parallels omit what follows, beginning the material about the pope and the doctors as a new, much-shortened paragraph — \"Papa non rexit ecclesiam, sed quatuor doctores,\" the four doctors of the Western church. Translated throughout from Dietrich's printed text.",
+     "The ending likewise differs in the parallels, which close the saying \"...mit losen sachen, ut cum anabaptistis, so bleibt der articulus noch\" (\"...with loose matters, as with the Anabaptists, so the article still remains\"), where Dietrich's text runs on to \"...ad causam minus principalem.\" (Smaller notes: after \"habent\" the manuscript first wrote \"fidem\" and struck it out; some parallels omit \"das\" before \"hellisch feur.\")"
+    ]
+   }
+  ]
+ }
+}
