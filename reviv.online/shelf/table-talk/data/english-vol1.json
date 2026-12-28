@@ -424,6 +424,48 @@
         "nr": "Nr. 36",
         "ref": "Printed page 12"
       }
+    ],
+    "60": [
+      {
+        "nr": "Nr. 37",
+        "ref": "Printed page 13",
+        "html": "<p><span class=\"q\" tabindex=\"0\" data-q=\"The Greek heading ek dialogismōn — literally &quot;from reasonings, from thoughts.&quot; The editors note that with this heading the second large section of Dietrich's notes begins; the parallels lack the heading and instead head the piece: &quot;The papists think that all religion is a fable.&quot;\">From reasonings<sup>1</sup></span>. This is the opinion of the pope and of all the cardinals, and also of Erasmus, as they think: All religion is <span class=\"q\" tabindex=\"0\" data-q=\"Original: fabula — &quot;a fable.&quot; Khum. and Clm. 939 read fabulosa, &quot;fabulous, fable-like,&quot; which changes the noun into an adjective.\">a fable<sup>2</sup></span>; yet religion is to be preserved, so that both the pope's kingdom and his monarchy may be preserved, which without the fear of religion would collapse, for the common people could not be kept to their duty. To that end they use and <span class=\"q\" tabindex=\"0\" data-q=\"Original: halten — &quot;hold, uphold.&quot; Seidemann reads erhalten, &quot;preserve, maintain,&quot; in this closing German sentence.\">uphold<sup>3</sup></span> religion.</p>",
+        "flags": [
+          "The Greek heading \"ἐκ διαλογισμῶν\" — literally \"from reasonings, from thoughts\" — is rendered \"From reasonings.\" The editors note that with this heading the second large section of Dietrich's notes begins (see the Introduction); the parallels lack the heading and instead head the piece: \"Papistae totam religionem fabulosam esse putant\" (\"The papists think that all religion is a fable\"). Dan may want to settle the heading's wording (\"thoughts\"?).",
+          "\"Fabula\" — Khum. and Clm. 939 read \"fabulosa\" (\"all religion is fabulous, fable-like\"), which changes the noun \"a fable\" into an adjective; the draft follows the printed text. (The parallels also read \"quae\" for \"quod\" before \"sine metu,\" which would tie \"which would collapse\" to the monarchy alone rather than to kingdom and monarchy together.)",
+          "\"Halten\" — Seidemann reads \"erhalten\" (\"preserve, maintain\") for the printed \"halten\" (\"hold, uphold\") in the closing German sentence; the draft follows the printed text. (The parallels read \"ipsam\" for \"die\": \"that religion itself.\")"
+        ]
+      },
+      {
+        "nr": "Nr. 38",
+        "ref": "Printed page 13",
+        "html": "<p>Among the holy fathers, the Kabbalah was not that foolish transmutation of letters, but the Holy Spirit, and it contained teachings which they handed down by hand to posterity, teachings that were not <span class=\"q\" tabindex=\"0\" data-q=\"Original: aperte — an adverb, &quot;openly.&quot; Clm. reads apertae, an adjective agreeing with sententiae: &quot;teachings that were not open in the Law.&quot;\">openly<sup>1</sup></span> in the Law — as, for instance, that the Law does not justify. But they speak well in saying that the Kabbalah was received on the mountain, because it was the Holy Spirit — <span class=\"q\" tabindex=\"0\" data-q=\"The Hebrew word as printed is the verb form qibbel, &quot;he received,&quot; glossed in the text by the Latin accepit; Oben. and Bav. instead read the noun qabbalah, &quot;Kabbalah, received tradition.&quot;\">qibbel, \"he received\"<sup>2</sup></span>; from this they called it Kabbalah, as a doctrine handed down by hand, just as the teachings of the fathers were.</p>",
+        "flags": [
+          "\"Aperte\" — an adverb, \"openly.\" Clm. reads \"apertae,\" an adjective agreeing with \"sententiae\": \"teachings that were not open [i.e. not plainly contained] in the Law.\" The draft follows the printed text. (Khum. adds \"etc.\" after \"iustificet.\")",
+          "The Hebrew word as printed is the verb form קִבֵּל (qibbel), \"he received,\" which the text itself glosses with the Latin \"accepit\"; Oben. and Bav. instead read the noun קַבָּלָה (qabbalah), \"Kabbalah, received tradition.\" The draft follows the printed text. (Clm. reads \"quasi,\" \"as if,\" for \"tanquam\" — much the same sense.)"
+        ]
+      },
+      {
+        "nr": "Nr. 39",
+        "ref": "Printed page 13",
+        "html": "<p><span class=\"q\" tabindex=\"0\" data-q=\"Original: Latinus — literally &quot;the Latin [one]&quot;; rendered &quot;the Latin translator,&quot; i.e. the Latin (Vulgate) rendering of the psalm. Dan may prefer &quot;the Latin version.&quot;\">The Latin translator<sup>1</sup></span> made it in the psalm: \"<span class=\"q\" tabindex=\"0\" data-q=\"The quotation as printed reads the singular Incertum et occultum, &quot;the uncertain and hidden thing&quot;; four old copies read the plural Incerta et occulta, &quot;uncertain and hidden things,&quot; as in the Vulgate.\">The uncertain and hidden thing of your wisdom you have made known to me<sup>2</sup></span>\" (Ps. 51:8). He <span class=\"q\" tabindex=\"0\" data-q=\"In the German sentence the old copies again read incerta for the printed incertum, matching the plural reading of the quotation. Billich = billig, &quot;rightly, fittingly.&quot;\">rightly calls it \"uncertain,\"<sup>3</sup></span> because Christianity is a going out from feeling. Thus when I feel that I am a sinner, it must be settled: I am not. When I feel that I am righteous, it must be settled: I am not. But how does one come to this wisdom? Therefore it is called \"uncertain\"; what one feels in one's feeling is a lie. \"Hidden things,\" he says, because faith is of things not seen (Heb. 11:1), that he should hide it in his heart; it is a wonder, not according to heart, eye, ear. <span class=\"q\" tabindex=\"0\" data-q=\"The closing sentence stands here as printed; two old copies instead place &quot;It is toil&quot; right after &quot;ear&quot; and omit the closing words.\">Before one gets there, it is toil.<sup>4</sup></span></p>",
+        "flags": [
+          "\"Latinus\" — literally \"the Latin [one]\"; rendered \"the Latin translator,\" i.e. the Latin (Vulgate) rendering of the psalm. Dan may prefer \"the Latin version.\" (Oben. and Bav. add \"51\" after \"psalmo\"; the editors note that Luther speaks on Ps. 51:8 also in Nr. 41.)",
+          "The psalm quotation as printed reads the singular \"Incertum et occultum\" (\"the uncertain and hidden thing\"); Ror., Oben., Bav., and Khum. read the plural \"Incerta et occulta\" (\"uncertain and hidden things\"), as in the Vulgate. The draft follows the printed text.",
+          "In the German sentence the parallels (Ror., Oben., Bav., Khum.) again read \"incerta\" for the printed \"incertum,\" matching the plural reading of the quotation. (\"Billich\" = billig, \"rightly, fittingly\"; \"fulet\" = fühlet, \"feels.\")",
+          "The closing sentence \"Ee man da hin kompt, so ists muhe\" — \"Before one gets there, it is toil\" — stands here as printed; Ror. and Khum. instead place \"Es ist muhe\" (\"It is toil\") right after \"aurem\" (\"ear\") and omit the closing words."
+        ]
+      },
+      {
+        "nr": "Nr. 40",
+        "ref": "Printed page 13",
+        "html": "<p>They dispute in various ways about the name <span class=\"q\" tabindex=\"0\" data-q=\"The name is printed in Hebrew letters with vowel points, the Tetragrammaton; transliterated &quot;YHWH.&quot; Luther's explanation that follows is his own construal of the name, left as he gives it.\">YHWH (יהוה)<sup>1</sup></span>. I think that it is, and signifies, God himself as the one who is worshipped — that they would not otherwise have wanted to call him anything but the God who is worshipped, <span class=\"q\" tabindex=\"0\" data-q=\"Original: cuius cultum — &quot;whose worship.&quot; Oben. omits these words, leaving &quot;they would have&quot; without its object; three copies also omit &quot;himself&quot; earlier in the sentence.\">whose worship they would have<sup>2</sup></span>. As Paul says: <span class=\"q\" tabindex=\"0\" data-q=\"The entry breaks off mid-quotation at the foot of this page: Paul is quoted only as far as Super, &quot;Above,&quot; the opening word of 2 Thess. 2:4, and the entry continues on printed p. 14.\">Above …<sup>3</sup></span> (2 Thess. 2:4)</p>",
+        "flags": [
+          "The name is printed in Hebrew letters with vowel points (יְהוָה, the Tetragrammaton); it is transliterated \"YHWH.\" Luther's explanation that follows — that the name signifies God himself as worshipped — is his own construal of the name, and the wording is left as he gives it. (In the parallels, Nr. 41 stands before Nr. 40.)",
+          "\"Cuius cultum\" — Oben. omits these words, leaving \"haberent\" (\"they would have\") without its object; Ror., Oben., and Bav. also omit \"ipsum\" (\"himself\") earlier in the sentence. The draft follows the printed text. (\"Cultum\" is the past participle of colere, \"to worship\": \"the God who is worshipped.\")",
+          "The entry breaks off mid-quotation at the foot of this page: Paul is quoted only as far as \"Super\" (\"Above\"), the opening word of 2 Thess. 2:4 (\"…above everything that is called God or is worshipped\"), and the entry continues on printed p. 14, beyond this batch. The quotation is therefore left unfinished here."
+        ]
+      }
     ]
   }
 }
