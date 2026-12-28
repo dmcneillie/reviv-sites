@@ -1,6 +1,6 @@
 {
  "volume": 1,
- "source": "Translation batches 001–004 (Dec 15 & 28, 2026) — WA TR vol. 1, entries Nr. 1–18, printed pages 3–8. Leaf keys are archive.org leaf numbers (printed page = leaf − 47 in this range); batches 001–002 were originally keyed one leaf too high (by PDF page) and were re-keyed Dec 28, 2026.",
+ "source": "Translation batches 001–005 (Dec 15 & 28, 2026) — WA TR vol. 1, entries Nr. 1–19, printed pages 3–9. Leaf keys are archive.org leaf numbers (printed page = leaf − 47 in this range); batches 001–002 were originally keyed one leaf too high (by PDF page) and were re-keyed Dec 28, 2026.",
  "leaves": {
   "50": [
    {
@@ -181,6 +181,35 @@
      "\"Leydlich\" — in the sentence \"es ist keiner aus den doctoribus als leydlich als Ambrosius\" (\"there is none among the doctors so leydlich as Ambrose\"), the word is Dietrich's unusual form, most plausibly leidlich in an older sense, \"capable, excellent\"; rendered \"so eminent as.\" The parallels read \"so\" for the second \"als.\" The passage is praise of Ambrose throughout, but Dan may want to settle this word at review.",
      "The parallels diverge from Dietrich's text in this entry more than usual (the editors warn of this): Ser. ends the saying at \"bald gestorben etc.,\" and Ror. and the other parallels omit what follows, beginning the material about the pope and the doctors as a new, much-shortened paragraph — \"Papa non rexit ecclesiam, sed quatuor doctores,\" the four doctors of the Western church. Translated throughout from Dietrich's printed text.",
      "The ending likewise differs in the parallels, which close the saying \"...mit losen sachen, ut cum anabaptistis, so bleibt der articulus noch\" (\"...with loose matters, as with the Anabaptists, so the article still remains\"), where Dietrich's text runs on to \"...ad causam minus principalem.\" (Smaller notes: after \"habent\" the manuscript first wrote \"fidem\" and struck it out; some parallels omit \"das\" before \"hellisch feur.\")"
+    ]
+   }
+  ],
+  "55": [
+   {
+    "nr": "Nr. 18 · Aurifaber's version",
+    "ref": "Printed page 8 · under the heading \"Children stand best with God\"",
+    "html": "<p>\"Children's faith and life are the best, for they have only the Word; they hold to it and simply give God the honor that he is truthful; they hold for certain what he promises and pledges. But we old fools have the heartache and hellish fire; we go on disputing a long time about the Word, which they, the little children, simply believe with pure faith, without disputing. And finally, if we are to be saved at all, we must, after their example, give ourselves to the Word alone; as Christ says and solemnly affirms with a high oath, when he speaks: 'Truly, I say to you, unless you turn and become like children, you will not enter the kingdom of heaven, etc.' Matthew 18. It is a trick of the devil — indeed, a piece of his malice — that we let ourselves be led away from the Word so carelessly by other business and affairs, thinking that more depends on them than on hearing, reading, and considering God's Word (in which, after all, all our welfare and salvation, temporal and eternal, stand). Sometimes it also happens, in our ignorance, that we do not remember how much depends on it. We are truly poor people; therefore it is best only to die soon and be shorn.\"</p><p><span class=\"q\" tabindex=\"0\" data-q=\"The editors note that this second passage — beginning &quot;At another time Dr. Martin Luther took his little son&quot; — is Nr. 1406 in Aurifaber's collection; it is printed here as part of this entry.\">At another time<sup>1</sup></span> Dr. Martin Luther took his little son and said to him: \"You are our Lord God's little fool, under his grace and the forgiveness of sins, not under the law. You do not fear; you are secure and trouble yourself about nothing at all; however you do it, it is unspoiled.\"</p>",
+    "flags": [
+     "The editors note that the second passage — beginning \"Auf ein andere Zeit nahm Doctor Martinus Luther sein kleines Söhnlin…\" (\"At another time Dr. Martin Luther took his little son…\") — is Nr. 1406 in Aurifaber's collection; it is printed here as part of this entry and is translated as printed."
+    ]
+   },
+   {
+    "nr": "Nr. 18 · Aurifaber's second version",
+    "ref": "Printed page 8 · under the heading \"The Children's Faith\"",
+    "html": "<p>\"The children are <span class=\"q\" tabindex=\"0\" data-q=\"The editors note that because Aurifaber drew from everywhere, his collection not seldom contains the same piece in two different versions — which is why this second version of the children's-faith saying follows the first.\">best off with God<sup>1</sup></span>, for the sake of their life and faith. We old fools torment ourselves and have the heartache with our disputing over the Word — Is it true? How is it possible? — which they, with simple, pure faith, hold for certain and true and do not doubt.</p><p>If we are now to be saved, we must, after their example, give ourselves to the bare Word alone. But the evil, cunning spirit, the devil, can masterfully withdraw it from us before we become aware of it and can guard ourselves, because new matters and business are continually arising for us to deal with; therefore it is best only to die soon and be shorn!\"</p>",
+    "flags": [
+     "The editors note that because Aurifaber drew from everywhere (\"Da Aurifaber überallher schöpft\"), his collection (FB.) not seldom contains the same piece in two different versions — which is why this second version of the children's-faith saying is printed immediately after the first."
+    ]
+   },
+   {
+    "nr": "Nr. 19",
+    "ref": "Printed pages 8–9",
+    "html": "<p>When I am in political and <span class=\"q\" tabindex=\"0\" data-q=\"Original: oeconomicis — &quot;household, economic.&quot; The editors note the manuscript text here reads comicis, a scribal error (&quot;comic&quot;).\">household<sup>1</sup></span> thoughts, I take a psalm or a saying of Paul for myself and fall asleep over it. But Satan's thoughts — they cost me more; then I must play a big, strong prank, before I <span class=\"q\" tabindex=\"0\" data-q=\"The old parallels read &quot;he tears himself out&quot; here and end the saying at this point; the whole continuation that follows is absent in them.\">wind myself out of them<sup>2</sup></span>; but in household and domestic thoughts I easily prevail. But when I quarrel with our Lord God and ask whether I or he is doing wrong, then <span class=\"q\" tabindex=\"0\" data-q=\"The clause is left unfinished as printed: &quot;da gehts mir&quot; — literally &quot;then it goes for me.&quot; The editors note dahin is to be supplied: &quot;then I am done for.&quot;\">it goes badly for me<sup>3</sup></span>.</p>",
+    "flags": [
+     "\"Oeconomicis\": the editors note that the manuscript text of \"oeconomicis\" reads \"comicis\" — a scribal error, \"comic\" for \"household/economic.\" Translated from the printed text.",
+     "The parallels' shorter ending: Ror., Oben., Bav., Math. L., and Clm. read \"er ausreisse\" (\"he tears himself out\") for \"ich mich heraus winde\" and end the saying there; the whole continuation, from \"sed in oeconomicis cogitationibus…\" to the end, is absent in them. Translated from the printed main text.",
+     "The closing clause, \"da gehts mir\" (\"then it goes badly for me\"), is left unfinished as printed; the editors note \"scil. dahin\" — i.e., \"dahin\" (\"then I am done for\") is to be supplied.",
+     "Remaining variants noted by the editors: on p. 8, Oben. reads \"Cum\" for \"Quando\"; Clm. omits one \"ein\" (before \"dictum Pauli\"); the parallels read \"da\" for \"so\" (Clm. \"do\"). On p. 9, the parallels read \"bis\" for \"ee\" (\"before\"); Clm. adds \"gar\" (after \"mich\"). Translated from the printed main text."
     ]
    }
   ]
