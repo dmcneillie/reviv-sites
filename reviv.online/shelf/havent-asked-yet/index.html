@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Haven't Asked Yet — reviv</title>
+<style>
+  :root{
+    --bg:#060b14;
+    --surface:#101c2e;
+    --ink:#e9f5fb;
+    --muted:rgba(233,245,251,.7);
+    --quiet:rgba(233,245,251,.56);
+    --accent:#46b7d1;
+    --line:rgba(233,245,251,.14);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:48px 20px 64px}
+  .kicker{
+    color:var(--accent);
+    font-size:.8rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin:0 0 10px;
+  }
+  h1{font-size:2.1rem;line-height:1.2;margin:0 0 14px;font-weight:700}
+  .sub{color:var(--muted);font-size:1.05rem;margin:0 0 36px}
+  .ep{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:22px 20px 20px;
+  }
+  .ep .num{
+    color:var(--accent);
+    font-size:.8rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin:0 0 6px;
+  }
+  .ep h2{font-size:1.3rem;margin:0 0 8px;font-weight:650}
+  .ep p{color:var(--muted);margin:0 0 16px}
+  .ep .meta{color:var(--quiet);font-size:.9rem;margin:14px 0 0}
+  audio{width:100%}
+  footer{margin-top:44px;color:var(--quiet);font-size:.9rem}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="kicker">From the shelf</p>
+    <h1>Haven't Asked Yet</h1>
+    <p class="sub">How the intelligence in your pocket actually works — in plain words, one piece at a time, for anyone who hasn't asked yet.</p>
+
+    <section class="ep">
+      <p class="num">Episode Zero</p>
+      <h2>The Story Before the Story</h2>
+      <p>Where it all came from: how computers went from following rules to learning from examples, and how they learned to work with words.</p>
+      <audio controls preload="metadata" src="episode-zero.mp3"></audio>
+      <p class="meta">About 9 minutes · <a href="episode-zero.mp3" download style="color:var(--accent);text-decoration:none">Download</a></p>
+    </section>
+
+    <section class="ep" style="margin-top:16px">
+      <p class="num">Episode One</p>
+      <h2>How It Learned: The Training Bit</h2>
+      <p>How random numbers became judgment: the covered-word game, the score of wrongness, the backwards walk, and billions of tiny nudges.</p>
+      <audio controls preload="metadata" src="episode-one.mp3"></audio>
+      <p class="meta">About 11 minutes · <a href="episode-one.mp3" download style="color:var(--accent);text-decoration:none">Download</a></p>
+    </section>
+
+    <section class="ep" style="margin-top:16px">
+      <p class="num">Episode Two</p>
+      <h2>The Pieces: Words It Has Never Seen</h2>
+      <p>Why the machine reads pieces instead of words — and how it can think with a word it has never seen before.</p>
+      <audio controls preload="metadata" src="episode-two.mp3"></audio>
+      <p class="meta">About 9 minutes · <a href="episode-two.mp3" download style="color:var(--accent);text-decoration:none">Download</a></p>
+    </section>
+
+    <section class="ep" style="margin-top:16px">
+      <p class="num">Episode Three</p>
+      <h2>Wrong and Sure of It</h2>
+      <p>Why the machine can be completely wrong in a completely confident voice — and why it needs a human taster.</p>
+      <audio controls preload="metadata" src="episode-three.mp3"></audio>
+      <p class="meta">About 10 minutes · <a href="episode-three.mp3" download style="color:var(--accent);text-decoration:none">Download</a></p>
+    </section>
+
+    <section class="ep" style="margin-top:16px">
+      <p class="num">Episode Four</p>
+      <h2>What It Actually Remembers</h2>
+      <p>What the machine actually remembers between conversations: nothing at all — and the notebook that does the remembering for it.</p>
+      <audio controls preload="metadata" src="episode-four.mp3"></audio>
+      <p class="meta">About 10 minutes · <a href="episode-four.mp3" download style="color:var(--accent);text-decoration:none">Download</a></p>
+    </section>
+
+    <footer>
+      <p>More episodes to come. <a href="https://reviv.online">reviv</a></p>
+    </footer>
+  </main>
+</body>
+</html>
